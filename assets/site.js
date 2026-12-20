@@ -309,7 +309,7 @@
               '<span>Ik ga akkoord met de <a href="/privacyverklaring">privacyverklaring</a> en wil de nieuwsbrief ontvangen. Uitschrijven kan altijd.</span>' +
             '</label>' +
             '<div class="nl-captcha-wrap"></div>' +
-            '<input type="text" name="email_address_check" value="" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off">' +
+            '<input type="text" name="email_address_check" value="" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Niet invullen">' +
             '<input type="hidden" name="locale" value="nl">' +
             '<div class="nl-feedback"></div>' +
           '</form>' +

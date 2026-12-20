@@ -68,13 +68,13 @@ FOOTER_GRID = (
     '      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" '
     'style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div>'
     '<p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>\n'
-    '      <div class="footer-col"><h4>Voor wie</h4>'
+    '      <div class="footer-col"><h3>Voor wie</h3>'
     + "".join(f'<a href="/{s}">{n}</a>' for s, n, _ in DOELGROEPEN) + '</div>\n'
-    '      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a>'
+    '      <div class="footer-col"><h3>Producten</h3><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a>'
     '<a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>\n'
-    '      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a>'
+    '      <div class="footer-col"><h3>Hockeypolo</h3><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a>'
     '<a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>\n'
-    '      <div class="footer-col footer-contact"><h4>Contact</h4>'
+    '      <div class="footer-col footer-contact"><h3>Contact</h3>'
     '<div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span>'
     '<span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div>'
     '<a href="tel:+31614200114">+31 6 14200114</a>'
@@ -94,6 +94,7 @@ CSS = """
     .mobile-menu-doelgroep span { display:block; font-size:12.5px; font-weight:400; color:#888; letter-spacing:0; text-transform:none; margin-top:2px; }
     .mobile-menu-wa { display:flex !important; align-items:center; gap:10px; }
     .footer-grid.footer-grid-5 { grid-template-columns:1.5fr 1fr 1fr 1fr 1.4fr; gap:40px; }
+    .footer-col h3 { font-family:var(--font-head, var(--font-h)); font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.85); margin:0 0 14px; }
     .footer-col span { display:block; font-size:14px; line-height:1.5; color:rgba(255,255,255,.4); margin-bottom:9px; }
     .footer-benjamin { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
     .footer-benjamin > span:last-child { margin:0; color:rgba(255,255,255,.55); font-size:13px; }
@@ -104,6 +105,7 @@ CSS = """
     @media (max-width:640px) {
       .nav-wa-mobiel { display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; margin-left:auto; margin-right:6px; border-radius:50%; color:#0a0a0a; }
       .footer-grid.footer-grid-5 { grid-template-columns:1fr 1fr; gap:28px; }
+      .footer-col h3 { margin-bottom:6px; }
     }
     /* einde MENU-FOOTER */
 """
@@ -126,6 +128,8 @@ def verwerk(t: str, naam: str) -> str:
     vervang(r'<div class="mobile-menu" id="mobile-menu">.*?\n</div>', MOBIEL_MENU)
     # Footer (site.html heeft er één per pagina)
     vervang(r'<div class="footer-grid[^"]*">.*?\n\s*</div>(?=\s*<div class="footer-bottom">)', FOOTER_GRID)
+    t = re.sub(r'(<a href="https://www\.instagram\.com/hockeypolo\.rotterdam/"[^>]*class="soc")>', r'\1 aria-label="Hockeypolo op Instagram">', t)
+    t = re.sub(r'(<a href="https://nl\.linkedin\.com/company/hockeypolo"[^>]*class="soc")>', r'\1 aria-label="Hockeypolo op LinkedIn">', t)
     t = t.replace("<span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>",
                   '<span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>')
     # CSS in de laatste <style> van de <head>

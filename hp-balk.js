@@ -42,7 +42,9 @@
     balk.setAttribute('role', 'navigation');
     balk.setAttribute('aria-label', 'Snel contact');
     balk.innerHTML =
-      '<a class="hp-balk-offerte" href="' + (formulier ? '#offerte' : '/aanvraag') + '">Offerte aanvragen</a>' +
+      (formulier
+        ? '<a class="hp-balk-offerte" href="#offerte" aria-label="Offerte aanvragen via het formulier op deze pagina">Offerte aanvragen</a>'
+        : '<a class="hp-balk-offerte" href="/aanvraag">Offerte aanvragen</a>') +
       '<a class="hp-balk-wa" href="' + WA + '" target="_blank" rel="noopener">' +
         '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>' +
         'WhatsApp</a>';
