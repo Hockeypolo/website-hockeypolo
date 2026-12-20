@@ -33,7 +33,7 @@
   var AANVRAAG_MAX_MS = 30 * 60 * 1000;     // vlag ouder dan 30 min telt niet meer
 
   var KLIK_PARAMS    = ['gclid', 'gbraid', 'wbraid'];
-  var BEDANKT_PADEN  = ['/bedankt', '/bedankt-deel-je-idee', '/bedankt-deel-je-idee.html'];
+  var BEDANKT_PADEN  = ['/aanvraag/bedankt', '/bedankt', '/bedankt-deel-je-idee'];
 
   // ── Opslag-helpers (kunnen falen in privévensters) ──────────────
   function lees(store, key) {

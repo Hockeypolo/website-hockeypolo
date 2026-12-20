@@ -14,7 +14,7 @@ Idempotent: draait zonder gevolgen opnieuw.
 from pathlib import Path
 
 WORTEL = Path(__file__).resolve().parent.parent
-BESTANDEN = ["index.html", "start-project.html", "bedankt-deel-je-idee.html",
+BESTANDEN = ["bron/site.html", "aanvraag.html",
              "bedrijven.html", "studenten.html", "evenementen.html"] + \
             sorted(p.name for p in WORTEL.glob("producten-*.html"))
 
@@ -99,7 +99,7 @@ def mobiel(spa):
 def verwerk(pad):
     tekst = pad.read_text(encoding="utf-8")
     orig = tekst
-    spa = pad.name == "index.html"
+    spa = pad.name == "site.html"
 
     if MARKER_CSS not in tekst:
         # Laatste <style>-blok in <head> (index.html heeft vooraan een tijdelijk "no-flash"-blok)

@@ -2,9 +2,10 @@
 """
 Werkt vercel.json (rewrites + cache-headers) en sitemap.xml bij.
 
-Rewrites blijven expliciet per product: een wildcard /producten/:slug zou
-elke typfout naar een niet-bestaand .html-bestand sturen en Vercels kale
-404 tonen in plaats van door te vallen naar de SPA-catch-all.
+Alle rewrites zijn expliciet (pagina's uit scripts/paginas.py, losse routes
+en producten). Er is geen catch-all meer: onbekende adressen krijgen een
+echte 404 met 404.html. De sitemap wordt volledig opnieuw opgebouwd uit
+dezelfde lijsten (alleen indexeerbare pagina's, geen doorverwijzingen).
 
     python3 scripts/genereer-routes.py
 """
@@ -17,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from productteksten import VERBORGEN_SLUGS  # noqa: E402
+from paginas import PAGINAS, LOSSE_ROUTES, DOMEIN  # noqa: E402
 
 WORTEL = Path(__file__).resolve().parent.parent
 VERCEL = WORTEL / "vercel.json"
@@ -33,18 +35,19 @@ def slugs():
 def werk_vercel_bij(alle):
     cfg = json.loads(VERCEL.read_text(encoding="utf-8"))
 
-    # Alle bestaande product-rewrites eruit, de rest (sitemap, robots, catch-all) behouden
-    overig = [r for r in cfg["rewrites"] if not r["source"].startswith("/producten/")]
-    catchall = [r for r in overig if r["source"] == "/(.*)"]
-    overig = [r for r in overig if r["source"] != "/(.*)"]
-
+    # Rewrites volledig opnieuw: pagina's, losse routes, producten. Geen catch-all.
+    paginas = [{"source": p["pad"], "destination": "/" + p["bestand"]}
+               for p in PAGINAS if p["pad"] and p["pad"] != "/"]
+    losse = [{"source": s, "destination": d} for s, d in LOSSE_ROUTES]
     nieuw = [{"source": f"/producten/{s}", "destination": f"/producten-{s}.html"} for s in alle]
-    cfg["rewrites"] = overig + nieuw + catchall
+    cfg["rewrites"] = paginas + losse + nieuw
 
     # Cache-headers: fotopaden zijn inhouds-stabiel (nieuwe kleur = nieuw pad),
     # de datalaag moet juist altijd vers zijn.
     cfg["headers"] = [
         {"source": "/productfotos/(.*)",
+         "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
+        {"source": "/assets/(.*)",
          "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
         {"source": "/producten-data.js",
          "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]},
@@ -55,22 +58,22 @@ def werk_vercel_bij(alle):
 
 
 def werk_sitemap_bij(alle):
-    tekst = SITEMAP.read_text(encoding="utf-8")
     vandaag = date.today().isoformat()
-
-    # Bestaande product-entries verwijderen, daarna opnieuw opbouwen
-    tekst = re.sub(r"\s*<url>\s*<loc>https://hockeypolo\.com/producten/[^<]*</loc>.*?</url>",
-                   "", tekst, flags=re.S)
-
-    blok = "".join(
-        f"\n  <url>\n    <loc>https://hockeypolo.com/producten/{s}</loc>\n"
-        f"    <lastmod>{vandaag}</lastmod>\n"
-        f"    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>"
-        for s in alle
-    )
-    tekst = tekst.replace("</urlset>", blok + "\n</urlset>")
-    SITEMAP.write_text(tekst, encoding="utf-8")
-    return len(alle)
+    urls = []
+    for p in PAGINAS:
+        if p["index"] and p["pad"]:
+            prio = "1.0" if p["pad"] == "/" else ("0.6" if p["artikel"] else "0.8")
+            urls.append((p["pad"], prio))
+    urls += [(s, "0.9") for s, _ in LOSSE_ROUTES]
+    urls += [(f"/producten/{s}", "0.8") for s in alle]
+    regels = "".join(
+        f"\n  <url>\n    <loc>{DOMEIN}{pad}</loc>\n    <lastmod>{vandaag}</lastmod>\n"
+        f"    <priority>{prio}</priority>\n  </url>"
+        for pad, prio in urls)
+    SITEMAP.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                       + regels + "\n</urlset>\n", encoding="utf-8")
+    return len(urls)
 
 
 def main():
@@ -83,7 +86,7 @@ def main():
     n_sm = werk_sitemap_bij(alle)
     print(f"  vercel.json : {n_rw} product-rewrites ({len(zichtbaar)} zichtbaar + {len(VERBORGEN_SLUGS)} verborgen)")
     print(f"                + cache-headers voor /productfotos en producten-data.js")
-    print(f"  sitemap.xml : {n_sm} product-URL's")
+    print(f"  sitemap.xml : {n_sm} URL's")
 
 
 if __name__ == "__main__":

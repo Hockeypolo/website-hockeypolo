@@ -50,7 +50,18 @@ Website Folder/
 ### Tech
 - Pure HTML + CSS + JavaScript — geen framework, geen build-stap
 - Dev-server: `npx serve` op poort **3001**
-- Navigatie: JavaScript SPA via `showPage(naam)` (toont/verbergt secties)
+- **Losse pagina's uit één bron** (sinds dec 2026): bewerk `bron/site.html` (de vroegere SPA met alle
+  pagina's als `<div class="page" id="page-…">`) en draai `python3 scripts/genereer-paginas.py`.
+  Dat schrijft `index.html`, `producten.html`, `projecten.html`, `blog.html`, `blog/<slug>.html`,
+  `over-ons.html`, `faq.html`, `contact.html`, `privacyverklaring.html`, `ontwerp-sportshirt.html`,
+  `welkom.html`, `aanvraag-bedankt.html` en `404.html`, plus `assets/site.css` en `assets/site.js`.
+  **Gegenereerde bestanden nooit met de hand aanpassen.** Titels, beschrijvingen en URL's per pagina staan in
+  `scripts/paginas.py` (ook gebruikt door genereer-routes voor rewrites en sitemap).
+- `showPage(id)` bestaat nog voor knoppen met onclick, maar navigeert nu naar de echte URL (`HP_PADEN` in de bron).
+  Links in menu's/footers zijn gewone `<a href>`.
+- Hoofddomein is **www.hockeypolo.com** (canonical, sitemap, Open Graph). Geen catch-all meer in vercel.json:
+  onbekende adressen geven een echte 404 (`404.html`). Oude adressen staan als 301 in `vercel.json` → `redirects`.
+- `/aanvraag` = `aanvraag.html` (de vroegere /start-project-wizard), bedankpagina = `/aanvraag/bedankt`.
 
 ### Paginavolgorde (bewust gekozen klantreis)
 1. **Home** — Hero slideshow, bedrijfswaarden, productoverzicht, "Zo werkt het", gallery, reviews, Instagram feed, CTA
@@ -176,13 +187,14 @@ Dev-server: `npm run dev` op poort **3002** (vanuit `hockeypolo-sourcing/`)
   `scripts/genereer-doelgroeppaginas.py` uit `scripts/doelgroepteksten.py` (teksten daar aanpassen).
   Navbar/footer/stijl worden overgenomen van `producten-polos.html`.
 - Volgorde na productwijzigingen: genereer-productdata → genereer-overzicht → genereer-productpaginas →
-  voeg-uspbalk-toe → voeg-zoekbalk-toe → **voeg-doelgroepmenu-toe** → **genereer-doelgroeppaginas** → genereer-routes.
+  voeg-uspbalk-toe → voeg-zoekbalk-toe → **voeg-doelgroepmenu-toe** → **genereer-doelgroeppaginas** →
+  **genereer-paginas** → genereer-routes. (De voeg-*-scripts en genereer-overzicht werken op `bron/site.html`.)
 - Alle offerteformulieren hebben een verplichte vraag `hoe_gevonden` en de velden `segment`
   (bedrijven/studenten/evenementen/algemeen) en `via_advertentie` (ja/nee, via `hpVoegHerkomstToe` in consent.js;
   de klik-ID zelf wordt nooit opgeslagen).
 - `hpStuurNaarSheet` (consent.js) stuurt een tekstkopie naar de Google Sheet zodra `SHEET_URL` is ingevuld;
   zie `docs/aanvragen-sheet-apps-script.md`. `docs/` wordt niet gepubliceerd (.vercelignore).
-- Nieuwsbrief-pop-up (index.html): na 30 s of exit-intent, 1× per sessie, nooit bij klik-ID, cookiemelding,
+- Nieuwsbrief-pop-up (bron/site.html): na 30 s of exit-intent, 1× per sessie, nooit bij klik-ID, cookiemelding,
   of op bedankt/welkom/privacy/contact/ontwerptool.
 
 ## Deployment

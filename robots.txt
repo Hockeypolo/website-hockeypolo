@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hockeypolo.com/sitemap.xml
+Sitemap: https://www.hockeypolo.com/sitemap.xml

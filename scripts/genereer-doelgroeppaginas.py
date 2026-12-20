@@ -23,7 +23,7 @@ from doelgroepteksten import DOELGROEPEN, HOE_GEVONDEN, VERBORGEN_PRODUCTEN, WER
 WORTEL = Path(__file__).resolve().parent.parent
 BRON = WORTEL / "producten-polos.html"
 DATA = WORTEL / "producten-data.js"
-SITE = "https://hockeypolo.com"
+SITE = "https://www.hockeypolo.com"
 FOTO = "/fotomateriaal/doelgroepen/"
 
 e = html.escape
@@ -269,6 +269,13 @@ def pagina(d, alle, stijl, kop, staart):
         "mainEntity": [{"@type": "Question", "name": v, "acceptedAnswer": {"@type": "Answer", "text": a}}
                        for v, a in d["faq"]],
     }, ensure_ascii=False)
+    kruimel_ld = json.dumps({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": d["titel_kort"] if "titel_kort" in d else d["slug"].capitalize(),
+             "item": url},
+        ]}, ensure_ascii=False)
 
     chips = "".join(
         f'<label class="dg-chip"><input type="checkbox" name="product" value="{e(n)}"><span>{e(n)}</span></label>'
@@ -300,6 +307,7 @@ def pagina(d, alle, stijl, kop, staart):
   <link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-v22-latin-700.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin-regular.woff2" crossorigin />
   <script type="application/ld+json">{faq_ld}</script>
+  <script type="application/ld+json">{kruimel_ld}</script>
   <style>{stijl}{CSS}  </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -351,7 +359,7 @@ def pagina(d, alle, stijl, kop, staart):
     <div class="dg-kop"><h2 id="dg-case-kop">Zij gingen <em>je voor</em></h2></div>
     <div class="dg-logos">{logos}</div>
     <div class="dg-cases{enkel}">{cases}</div>
-    <p class="dg-meer"><a href="/impressies">Meer projecten bekijken {PIJL}</a></p>
+    <p class="dg-meer"><a href="/projecten">Meer projecten bekijken {PIJL}</a></p>
   </div>
 </section>
 
@@ -388,7 +396,7 @@ def pagina(d, alle, stijl, kop, staart):
         <li>{VINK}<span>Heldere offerte, geen verplichtingen</span></li>
         <li>{VINK}<span>Sinds 2005, 500+ projecten</span></li>
       </ul>
-      <p class="dg-contact">Liever direct contact? Mail <a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a> of bel <a href="tel:+31614200114">+31 6 14200114</a>.<br>Logo's en uitgebreide wensen kun je ook kwijt via <a href="/start-project?segment={d["segment"]}">Start project</a>.</p>
+      <p class="dg-contact">Liever direct contact? Mail <a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a> of bel <a href="tel:+31614200114">+31 6 14200114</a>.<br>Logo's en uitgebreide wensen kun je ook kwijt via <a href="/aanvraag?segment={d["segment"]}">Start project</a>.</p>
     </div>
 
     <form class="dg-form" id="dg-form" novalidate>
@@ -465,7 +473,7 @@ def pagina(d, alle, stijl, kop, staart):
     fetch('https://formsubmit.co/info@hockeypolo.com', {{ method: 'POST', mode: 'no-cors', body: fd }})
       .then(function () {{
         if (window.hpMarkeerAanvraag) window.hpMarkeerAanvraag();
-        window.location.href = window.hpUrl ? window.hpUrl('/bedankt') : '/bedankt';
+        window.location.href = window.hpUrl ? window.hpUrl('/aanvraag/bedankt') : '/aanvraag/bedankt';
       }})
       .catch(function () {{
         knop.disabled = false;

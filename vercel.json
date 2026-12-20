@@ -1,8 +1,109 @@
 {
+  "trailingSlash": false,
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/overons",
+      "destination": "/over-ons",
+      "permanent": true
+    },
+    {
+      "source": "/impressies",
+      "destination": "/projecten",
+      "permanent": true
+    },
+    {
+      "source": "/startproject",
+      "destination": "/aanvraag",
+      "permanent": true
+    },
+    {
+      "source": "/start-project",
+      "destination": "/aanvraag",
+      "permanent": true
+    },
+    {
+      "source": "/start-project.html",
+      "destination": "/aanvraag",
+      "permanent": true
+    },
+    {
+      "source": "/bedankt",
+      "destination": "/aanvraag/bedankt",
+      "permanent": true
+    },
+    {
+      "source": "/bedankt-deel-je-idee",
+      "destination": "/aanvraag/bedankt",
+      "permanent": true
+    },
+    {
+      "source": "/bedankt-deel-je-idee.html",
+      "destination": "/aanvraag/bedankt",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacyverklaring",
+      "permanent": true
+    },
+    {
+      "source": "/hoe_kies_je_de_perfecte_clubmerch",
+      "destination": "/blog/perfecte-clubmerch-kiezen",
+      "permanent": true
+    },
+    {
+      "source": "/bedrukken_of_borduren",
+      "destination": "/blog/bedrukken-of-borduren",
+      "permanent": true
+    },
+    {
+      "source": "/bedrukken_of_borduren_wat_past_bij_jouw_team",
+      "destination": "/blog/bedrukken-of-borduren",
+      "permanent": true
+    },
+    {
+      "source": "/project_phia_rotterdam_2025",
+      "destination": "/blog/project-phia-rotterdam-2025",
+      "permanent": true
+    },
+    {
+      "source": "/kijkje_achter_de_schermen_project_phia_rotterdam_2025",
+      "destination": "/blog/project-phia-rotterdam-2025",
+      "permanent": true
+    },
+    {
+      "source": "/duurzame_teamkleding_trends_2025",
+      "destination": "/blog/duurzame-teamkleding-trends",
+      "permanent": true
+    },
+    {
+      "source": "/duurzame_teamkleding_de_trends_voor_2025",
+      "destination": "/blog/duurzame-teamkleding-trends",
+      "permanent": true
+    },
+    {
+      "source": "/werkkleding-als-marketingtool",
+      "destination": "/blog/werkkleding-als-marketingtool",
+      "permanent": true
+    },
+    {
+      "source": "/lustrum-merchandise-laten-maken",
+      "destination": "/blog/lustrum-merchandise-laten-maken",
+      "permanent": true
+    },
+    {
       "source": "/portfolio-collections/:path*",
-      "destination": "/impressies",
+      "destination": "/projecten",
       "permanent": true
     },
     {
@@ -27,12 +128,12 @@
     },
     {
       "source": "/offerte-aanvragen",
-      "destination": "/contact",
+      "destination": "/aanvraag",
       "permanent": true
     },
     {
       "source": "/deel-je-idee",
-      "destination": "/start-project",
+      "destination": "/aanvraag",
       "permanent": true
     },
     {
@@ -48,20 +149,72 @@
   ],
   "rewrites": [
     {
-      "source": "/sitemap.xml",
-      "destination": "/sitemap.xml"
+      "source": "/producten",
+      "destination": "/producten.html"
     },
     {
-      "source": "/robots.txt",
-      "destination": "/robots.txt"
+      "source": "/projecten",
+      "destination": "/projecten.html"
     },
     {
-      "source": "/start-project",
-      "destination": "/start-project.html"
+      "source": "/blog",
+      "destination": "/blog.html"
     },
     {
-      "source": "/bedankt-deel-je-idee",
-      "destination": "/bedankt-deel-je-idee.html"
+      "source": "/blog/perfecte-clubmerch-kiezen",
+      "destination": "/blog/perfecte-clubmerch-kiezen.html"
+    },
+    {
+      "source": "/blog/bedrukken-of-borduren",
+      "destination": "/blog/bedrukken-of-borduren.html"
+    },
+    {
+      "source": "/blog/project-phia-rotterdam-2025",
+      "destination": "/blog/project-phia-rotterdam-2025.html"
+    },
+    {
+      "source": "/blog/duurzame-teamkleding-trends",
+      "destination": "/blog/duurzame-teamkleding-trends.html"
+    },
+    {
+      "source": "/blog/werkkleding-als-marketingtool",
+      "destination": "/blog/werkkleding-als-marketingtool.html"
+    },
+    {
+      "source": "/blog/lustrum-merchandise-laten-maken",
+      "destination": "/blog/lustrum-merchandise-laten-maken.html"
+    },
+    {
+      "source": "/over-ons",
+      "destination": "/over-ons.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/privacyverklaring",
+      "destination": "/privacyverklaring.html"
+    },
+    {
+      "source": "/ontwerp-sportshirt",
+      "destination": "/ontwerp-sportshirt.html"
+    },
+    {
+      "source": "/welkom",
+      "destination": "/welkom.html"
+    },
+    {
+      "source": "/aanvraag/bedankt",
+      "destination": "/aanvraag-bedankt.html"
+    },
+    {
+      "source": "/aanvraag",
+      "destination": "/aanvraag.html"
     },
     {
       "source": "/bedrijven",
@@ -194,15 +347,20 @@
     {
       "source": "/producten/mutsen",
       "destination": "/producten-mutsen.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ],
   "headers": [
     {
       "source": "/productfotos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bouwt het productoverzicht in index.html opnieuw op uit producten-data.js.
+Bouwt het productoverzicht in bron/site.html opnieuw op uit producten-data.js.
 
 Vervangt alles tussen de markers CATALOGUS:START / CATALOGUS:EINDE binnen
 <div class="product-groups">. Bij de eerste run worden die markers geplaatst.
@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from productteksten import VERBORGEN_SLUGS, CATEGORIE_LABELS  # noqa: E402
 
 WORTEL = Path(__file__).resolve().parent.parent
-INDEX = WORTEL / "index.html"
+INDEX = WORTEL / "bron" / "site.html"
 DATA = WORTEL / "producten-data.js"
 
 START = "    <!-- CATALOGUS:START — gegenereerd door scripts/genereer-overzicht.py -->"
@@ -158,7 +158,7 @@ def main():
         m = re.search(r'(<div class="product-groups">\n)(.*?)(\n    </div>\n  </div>\n\n  <div class="cta-section">)',
                       tekst, re.S)
         if not m:
-            sys.exit("FOUT: kon het product-groups blok niet vinden in index.html")
+            sys.exit("FOUT: kon het product-groups blok niet vinden in bron/site.html")
         nieuw = tekst[:m.start(2)] + blok + tekst[m.end(2):]
         wat = "markers geplaatst + blok vervangen"
 

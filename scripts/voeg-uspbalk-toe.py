@@ -17,7 +17,7 @@ from pathlib import Path
 
 WORTEL = Path(__file__).resolve().parent.parent
 
-BESTANDEN = ["index.html", "start-project.html", "bedankt-deel-je-idee.html"] + \
+BESTANDEN = ["bron/site.html", "aanvraag.html"] + \
             sorted(p.name for p in WORTEL.glob("producten-*.html"))
 
 CSS = """

@@ -182,16 +182,26 @@ def bouw_pagina(sjabloon: str, p: dict) -> str:
                f"<title>{e(naam)} {werkwoord} met eigen logo | Hockeypolo</title>", t, count=1)
     t = re.sub(r'(<meta name="description" content=")[^"]*(")',
                lambda m: m.group(1) + e(p["omschrijving"]) + m.group(2), t, count=1)
-    t = re.sub(r'(<link rel="canonical" href="https://hockeypolo\.com/producten/)[^"]*(")',
+    t = re.sub(r'(<link rel="canonical" href="https://www\.hockeypolo\.com/producten/)[^"]*(")',
                lambda m: m.group(1) + p["slug"] + m.group(2), t, count=1)
-    t = re.sub(r'(<meta property="og:url" content="https://hockeypolo\.com/producten/)[^"]*(")',
+    t = re.sub(r'(<meta property="og:url" content="https://www\.hockeypolo\.com/producten/)[^"]*(")',
                lambda m: m.group(1) + p["slug"] + m.group(2), t, count=1)
     t = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
                lambda m: m.group(1) + e(naam) + f" {werkwoord} met eigen logo | Hockeypolo" + m.group(2), t, count=1)
     t = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
                lambda m: m.group(1) + e(p["omschrijving"]) + m.group(2), t, count=1)
-    t = re.sub(r'(<meta property="og:image" content="https://hockeypolo\.com)[^"]*(")',
+    t = re.sub(r'(<meta property="og:image" content="https://www\.hockeypolo\.com)[^"]*(")',
                lambda m: m.group(1) + hero_pad + m.group(2), t, count=1)
+    # Kruimelpad (BreadcrumbList) voor Google
+    kruimel = json.dumps({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.hockeypolo.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Producten", "item": "https://www.hockeypolo.com/producten"},
+            {"@type": "ListItem", "position": 3, "name": naam, "item": "https://www.hockeypolo.com/producten/" + p["slug"]},
+        ]}, ensure_ascii=False)
+    t = re.sub(r'\n  <script type="application/ld\+json" id="ld-kruimel">.*?</script>', "", t, flags=re.S)
+    t = t.replace("\n  <style>", '\n  <script type="application/ld+json" id="ld-kruimel">' + kruimel + "</script>\n  <style>", 1)
     # preload wijst naar de nieuwe hero
     t = re.sub(r'(<link rel="preload" as="image" href=")[^"]*(")',
                lambda m: m.group(1) + hero_pad + m.group(2), t, count=1)
