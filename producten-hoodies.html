@@ -236,6 +236,44 @@
     .product-detail-gallery button:focus-visible img { outline:2px solid var(--black); outline-offset:2px; }
     @media (max-width:640px){ .kleur-staal{ width:26px; height:26px; } }
 
+    /* PRODUCT-CSS */
+    /* ═══ Stap 4: knoppen, voorbeeldorders, projecten, snelle aanvraag ═══ */
+    .pd-ctas { display:flex; gap:12px; flex-wrap:wrap; margin:26px 0 8px; }
+    .pd-wa svg { width:18px; height:18px; }
+    .pd-sectie { padding:72px 0; }
+    .pd-sectie.grijs { background:var(--gray-50); }
+    .pd-wrap { max-width:1200px; margin:0 auto; padding:0 80px; }
+    .pd-kop { margin-bottom:28px; max-width:680px; }
+    .pd-kop h2 { font-family:var(--font-head); font-size:clamp(26px,2.8vw,38px); font-weight:700; letter-spacing:-.04em; line-height:1.1; }
+    .pd-kop h2 em { font-style:normal; color:var(--green); }
+    .pd-kop p { margin-top:10px; font-size:15.5px; line-height:1.65; color:var(--gray-600); }
+    .pd-kaarten { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .pd-kaart { border:1px solid var(--gray-200); border-radius:14px; overflow:hidden; background:var(--white); }
+    .pd-kaart-foto { display:block; aspect-ratio:4/3; background:var(--gray-100); }
+    .pd-kaart-foto img { width:100%; height:100%; object-fit:cover; }
+    .pd-kaart > div { padding:16px 18px 20px; }
+    .pd-kaart-label { font-size:11.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--green); }
+    .pd-kaart h3 { font-family:var(--font-head); font-size:18px; letter-spacing:-.02em; margin:4px 0 6px; }
+    .pd-kaart p { font-size:14px; line-height:1.6; color:var(--gray-600); }
+    .pd-kaart .pd-prijs { margin-top:10px; font-family:var(--font-head); font-size:21px; font-weight:700; color:var(--black); }
+    .pd-prijs span { font-family:var(--font-body); font-size:14px; font-weight:400; color:var(--gray-600); }
+    .pd-noot { margin-top:16px; font-size:14px; color:var(--gray-600); }
+    .pd-offerte { background:var(--black); color:var(--white); }
+    .pd-offerte-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; align-items:start; }
+    .pd-offerte .pd-kop h2 { color:#fff; }
+    .pd-offerte .pd-kop p { color:rgba(255,255,255,.65); }
+    .pd-benjamin { display:flex; align-items:center; gap:14px; margin:4px 0 22px; }
+    .pd-benjamin-foto { width:60px; height:60px; border-radius:50%; flex-shrink:0; background:var(--green); color:#fff; display:grid; place-items:center; font-family:var(--font-head); font-size:24px; font-weight:700; overflow:hidden; }
+    .pd-benjamin strong { display:block; font-family:var(--font-head); font-size:16px; }
+    .pd-benjamin span { font-size:14px; color:rgba(255,255,255,.65); }
+    .pd-offerte-info .pd-contact { margin-top:22px; font-size:14px; color:rgba(255,255,255,.6); line-height:1.7; }
+    .pd-offerte-info .pd-contact a { color:#fff; text-decoration:underline; text-underline-offset:2px; }
+    .pd-form { background:var(--white); color:var(--black); border-radius:18px; padding:32px; }
+    @media (max-width:1024px){ .pd-wrap{ padding:0 40px; } .pd-offerte-grid{ grid-template-columns:1fr; gap:28px; } .pd-kaarten{ grid-template-columns:1fr 1fr; } }
+    @media (max-width:640px){ .pd-wrap{ padding:0 16px; } .pd-sectie{ padding:48px 0; } .pd-kaarten{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; margin:0 -16px; padding:0 16px 6px; scrollbar-width:none; } .pd-kaart{ flex:0 0 78%; scroll-snap-align:start; }
+      .pd-form{ padding:22px 18px; } .pd-ctas .btn{ flex:1 1 100%; justify-content:center; } }
+    /* /PRODUCT-CSS */
+
 
     /* ═══ PRODUCTZOEKEN ═══════════════════════════════════════════ */
     .zoek-knop {
@@ -383,7 +421,7 @@
   <div class="page-hero-inner">
     <div class="breadcrumb"><a href="/">Home</a> <i>/</i> <a href="/producten">Producten</a> <i>/</i> <span>Hoodies</span></div>
     <span class="lbl">Assortiment</span>
-    <h1>Hoodies</h1>
+    <h1>Hoodies bedrukken met eigen logo</h1>
     <p>Warme hoodies in fleece of french terry, ideaal als clubkleding of dispuutsartikel. Voorzien van kangoeroezak en verstelbare capuchon.</p>
   </div>
 </div>
@@ -419,10 +457,7 @@
           <span>Heb je het eerder nodig? Een spoedorder is in overleg mogelijk. <a href="/contact">Neem contact met ons op</a>, dan houden we er in de productieplanning rekening mee.</span>
         </div>
       </div>
-      <div class="product-detail-ctas">
-        <a href="/aanvraag" class="btn btn-green">Deel je idee <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
-        <a href="/contact" class="btn btn-outline">Contact opnemen</a>
-      </div>
+      <div class="product-detail-ctas pd-ctas"><a href="#offerte" class="btn btn-green">Vraag een prijs aan <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag%20over%20Hoodies." class="btn btn-outline pd-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg> WhatsApp Benjamin</a></div>
       <div class="product-detail-copy">
       <h2>Over hoodies</h2>
       <p>Hoodies zijn dé klassieker voor clubkleding en dispuutsartikelen: warm, comfortabel en herkenbaar. Wij werken met stevige fleece of het iets luxere french terry, beide voorzien van kangoeroezak en verstelbare capuchon.</p>
@@ -432,18 +467,26 @@
   </div>
 </main>
 
-<!-- ═══ CTA SECTION ═══ -->
-<div class="cta-section">
-  <div class="cta-inner">
-    <span class="lbl">Interesse?</span>
-    <h2>Vraag een offerte aan voor <em>Hoodies</em></h2>
-    <p>Vertel ons over je project en ontvang een vrijblijvende offerte, zonder verplichtingen.</p>
-    <div class="cta-btns">
-      <a href="/aanvraag" class="btn btn-green">Deel je idee <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
-      <a href="/contact" class="btn btn-outline-white">Contact opnemen</a>
-    </div>
+<!-- ═══ ZO ZAG HET ERUIT BIJ (scripts/productprojecten.py) ═══ -->
+<section class="pd-sectie grijs" aria-labelledby="pd-proj-kop">
+  <div class="pd-wrap">
+    <div class="pd-kop"><h2 id="pd-proj-kop">Zo zag het <em>eruit bij</em></h2></div>
+    <div class="pd-kaarten"><article class="pd-kaart" data-segment="bedrijven"><span class="pd-kaart-foto"><img src="/fotomateriaal/doelgroepen/case-meatboys.webp" alt="The Meat Boys: Zwarte sweaters met geborduurd logo voor het keukenteam" loading="lazy" width="700" height="525"></span><div><span class="pd-kaart-label">Bedrijf</span><h3>The Meat Boys</h3><p>Zwarte sweaters met geborduurd logo voor het keukenteam</p></div></article><article class="pd-kaart" data-segment="studenten"><span class="pd-kaart-foto"><img src="/fotomateriaal/doelgroepen/case-apollo.webp" alt="S.C.D. Apollo: Lustrumsweaters met geborduurde mascotte" loading="lazy" width="700" height="525"></span><div><span class="pd-kaart-label">Studenten</span><h3>S.C.D. Apollo</h3><p>Lustrumsweaters met geborduurde mascotte</p></div></article></div>
   </div>
-</div>
+</section>
+
+<!-- ═══ SNELLE AANVRAAG ═══ -->
+<section class="pd-sectie pd-offerte" id="offerte" aria-labelledby="pd-off-kop">
+  <div class="pd-wrap pd-offerte-grid">
+    <div class="pd-offerte-info">
+      <div class="pd-kop"><span class="lbl">Vrijblijvend</span><h2 id="pd-off-kop">Vraag een prijs aan voor <em>Hoodies</em></h2><p>Vertel kort wat je zoekt. Je krijgt binnen 1 werkdag een voorstel met prijs en levertijd.</p></div>
+      <div class="pd-benjamin"><div class="pd-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</div><div><strong>Benjamin</strong><span>Je vaste aanspreekpunt bij Hockeypolo</span></div></div>
+      <a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag%20over%20Hoodies." class="btn btn-outline-white pd-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg> WhatsApp Benjamin</a>
+      <p class="pd-contact">Of bel <a href="tel:+31614200114">+31 6 14200114</a> of mail <a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a>.</p>
+    </div>
+    <div class="pd-form"><div class="hp-aanvraag" data-product="Hoodies" data-formulier="Productpagina"></div></div>
+  </div>
+</section>
 </div>
 
 <!-- ═══ FOOTER ═══ -->
@@ -473,7 +516,21 @@
   }
 </script>
 
+<!-- PRODUCTSCRIPTS -->
 <script src="/producten-data.js" defer></script>
+<script src="/snelle-aanvraag.js" defer></script>
+<script>
+// ?doelgroep=: voorbeeldorders en projecten van die doelgroep vooraan
+(function () {
+  var d = new URLSearchParams(location.search).get('doelgroep') || (window.hpSegment ? window.hpSegment() : '');
+  if (!d) return;
+  document.querySelectorAll('.pd-kaarten').forEach(function (lijst) {
+    Array.prototype.slice.call(lijst.children)
+      .filter(function (k) { return k.dataset.segment === d; })
+      .reverse().forEach(function (k) { lijst.insertBefore(k, lijst.firstChild); });
+  });
+})();
+</script>
 <script>
 // Kleurwissel + galerij. Werkt op HP_PRODUCTEN uit producten-data.js.
 document.addEventListener('DOMContentLoaded', function () {
@@ -522,7 +579,8 @@ document.addEventListener('DOMContentLoaded', function () {
       b.setAttribute('aria-checked', aan ? 'true' : 'false');
     });
     bouwGalerij(k);
-    history.replaceState(null, '', '?kleur=' + k.slug);
+    var q = new URLSearchParams(location.search); q.set('kleur', k.slug);   // andere parameters (doelgroep, utm, gclid) blijven staan
+    history.replaceState(null, '', '?' + q.toString() + location.hash);
   }
 
   stalen.forEach(function (b) {
@@ -543,6 +601,7 @@ document.addEventListener('DOMContentLoaded', function () {
   kies(start || p.kleuren[0]);
 });
 </script>
+<!-- /PRODUCTSCRIPTS -->
 
 <div class="zoek-overlay" id="zoek-overlay" role="dialog" aria-modal="true" aria-label="Zoek in het assortiment">
   <div class="zoek-paneel">

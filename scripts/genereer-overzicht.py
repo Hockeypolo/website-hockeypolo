@@ -103,7 +103,7 @@ def kaart(p):
             <div class="product-card-minafname">Min. afname {p['minQty']} stuks</div>
             <div class="product-card-desc">{e(p['omschrijving'])}</div>
             <div class="pc-stalen" aria-hidden="true">{stalen}</div>
-            <button class="btn-meer-info" tabindex="-1">Meer info <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
+            <button class="btn-meer-info" tabindex="-1">Bekijk en vraag prijs <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
           </div>
         </a>"""
 

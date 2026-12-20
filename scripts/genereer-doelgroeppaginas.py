@@ -91,9 +91,9 @@ def onderdelen():
     mm = kop.index('<div class="mobile-menu" id="mobile-menu">')
     kop = kop[:kop.index("</div>", mm) + len("</div>")]
     staart = bron[bron.index("<!-- ═══ FOOTER ═══ -->"):bron.rindex("</body>")]
-    # Kleurwissel-script van de productpagina eruit
-    staart = re.sub(r'<script src="/producten-data\.js" defer></script>\s*<script>\s*// Kleurwissel.*?</script>\s*',
-                    "", staart, flags=re.S)
+    # Productscripts en product-CSS van de productpagina eruit
+    staart = re.sub(r"<!-- PRODUCTSCRIPTS -->.*?<!-- /PRODUCTSCRIPTS -->\s*", "", staart, flags=re.S)
+    stijl = re.sub(r"/\* PRODUCT-CSS \*/.*?/\* /PRODUCT-CSS \*/\s*", "", stijl, flags=re.S)
     return stijl, kop, staart
 
 
