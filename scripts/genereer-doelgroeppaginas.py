@@ -97,6 +97,23 @@ def onderdelen():
     return stijl, kop, staart
 
 
+MATEN_BLOK = """
+<!-- MATEN VAN ALLE LEDEN -->
+<section class="dg-sectie" aria-labelledby="dg-maten-kop">
+  <div class="dg-wrap dg-maten">
+    <div>
+      <h2 id="dg-maten-kop">Wij regelen de maten van <em>al je leden</em></h2>
+      <p>Geen gedoe met een spreadsheet die rondgaat in de groepsapp. Wij sturen een bestellijst, jullie vullen die in en je betaalt één factuur.</p>
+    </div>
+    <ol>
+      <li><span><strong>Wij sturen een bestellijst</strong><span>Met de producten, kleuren en maten die jullie hebben gekozen.</span></span></li>
+      <li><span><strong>Jullie vullen de maten in</strong><span>Iedereen zet zijn eigen naam en maat erop. Twijfel over een maat? We sturen een maattabel mee.</span></span></li>
+      <li><span><strong>Eén factuur voor de vereniging</strong><span>Je betaalt in één keer. Op verzoek leveren we per persoon verpakt, met naam erop.</span></span></li>
+    </ol>
+  </div>
+</section>
+"""
+
 CSS = """
     /* ═══ DOELGROEPPAGINA ═════════════════════════════════════════ */
     .dg-wrap { max-width: 1200px; margin: 0 auto; padding: 0 80px; }
@@ -143,11 +160,24 @@ CSS = """
     .dg-logos img { width: auto; }
     .dg-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
     .dg-case { border-radius: 14px; overflow: hidden; background: var(--white); border: 1px solid var(--gray-200); }
-    .dg-case img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .dg-case img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
     .dg-case div { padding: 16px 18px 20px; }
     .dg-case h3 { font-family: var(--font-head); font-size: 17px; letter-spacing: -.02em; margin-bottom: 6px; }
     .dg-case p { font-size: 14px; line-height: 1.6; color: var(--gray-600); }
     .dg-cases.enkel { grid-template-columns: 1fr; }
+    .dg-case-logo { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--gray-100, #f4f4f4); }
+    .dg-case .dg-case-logo img { width: 40%; height: auto; aspect-ratio: auto; object-fit: contain; }
+    .dg-toep.vier { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .dg-toep.vier h3 { font-size: 18px; }
+    .dg-maten { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+    .dg-maten h2 { font-family: var(--font-head); font-size: clamp(28px, 3vw, 40px); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 14px; }
+    .dg-maten h2 em { font-style: normal; color: var(--green); }
+    .dg-maten > div > p { font-size: 16px; line-height: 1.7; color: var(--gray-600); }
+    .dg-maten ol { list-style: none; counter-reset: stap; display: grid; gap: 14px; margin: 0; padding: 0; }
+    .dg-maten li { counter-increment: stap; display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 18px 20px; border: 1px solid var(--gray-200); border-radius: 14px; background: var(--white); }
+    .dg-maten li::before { content: counter(stap); width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; font-size: 18px; }
+    .dg-maten li strong { display: block; font-family: var(--font-head); font-size: 16.5px; margin-bottom: 3px; }
+    .dg-maten li span { font-size: 14.5px; line-height: 1.6; color: var(--gray-600); }
     .dg-cases.enkel .dg-case { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; }
     .dg-cases.enkel .dg-case img { height: 100%; max-height: 380px; aspect-ratio: auto; }
     .dg-cases.enkel .dg-case div { padding: 32px; }
@@ -265,7 +295,8 @@ CSS = """
     @media (max-width: 1024px) {
       .dg-wrap { padding: 0 40px; }
       .dg-beloftes { grid-template-columns: repeat(2, 1fr); }
-      .dg-toep, .dg-orders { grid-template-columns: 1fr 1fr; }
+      .dg-toep, .dg-orders, .dg-toep.vier { grid-template-columns: 1fr 1fr; }
+      .dg-maten { grid-template-columns: 1fr; gap: 28px; }
       .dg-producten { grid-template-columns: repeat(3, 1fr); }
       .dg-stappen { grid-template-columns: repeat(2, 1fr); }
       .dg-offerte-grid { grid-template-columns: 1fr; gap: 32px; }
@@ -287,7 +318,9 @@ CSS = """
       .dg-logobalk { padding: 20px 0; }
       .dg-logobalk .dg-logos { gap: 16px 28px; }
       .dg-logobalk .dg-logos img { max-height: 28px; }
-      .dg-toep, .dg-orders, .dg-beloftes { grid-template-columns: 1fr; gap: 14px; }
+      .dg-toep, .dg-toep.vier, .dg-orders, .dg-beloftes { grid-template-columns: 1fr; gap: 14px; }
+      .dg-maten li { grid-template-columns: 36px 1fr; padding: 14px 16px; gap: 12px; }
+      .dg-maten li::before { width: 36px; height: 36px; font-size: 16px; }
       .dg-toep .dg-sub-foto { aspect-ratio: 16 / 9; }
       .dg-toep-tekst { padding: 18px 18px 20px; }
       .dg-beloftes { gap: 10px; }
@@ -353,8 +386,13 @@ def pagina(d, alle, stijl, kop, staart, orders, quotes):
 
     beloftes = "".join(f'<div class="dg-belofte">{VINK}<h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in BELOFTES)
 
+    def case_beeld(f, t):
+        if f.startswith("logo:"):   # nog geen projectfoto: logo op lichte achtergrond
+            return (f'<span class="dg-case-logo"><img src="/fotomateriaal/partner-logos/{f[5:]}" alt="{e(t)}" '
+                    f'loading="lazy" width="240" height="120"></span>')
+        return f'<img src="{fotopad(f)}" alt="{e(t)}" loading="lazy" width="700" height="525">'
     cases = "".join(
-        f'<article class="dg-case"><img src="{fotopad(f)}" alt="{e(t)}" loading="lazy" width="700" height="525">'
+        f'<article class="dg-case">{case_beeld(f, t)}'
         f'<div><h3>{e(t)}</h3><p>{e(x)}</p></div></article>' for f, t, x in d["cases"])
     enkel = " enkel" if len(d["cases"]) == 1 else ""
     mijn_quotes = [q for q in quotes if q.get("segment") == seg]
@@ -394,6 +432,8 @@ def pagina(d, alle, stijl, kop, staart, orders, quotes):
     feiten = "".join(f"<li>{VINK}<span>{e(f)}</span></li>" for f in d["feiten"])
     plaats = f' data-plaatshouder="{d["hero_plaatshouder"]}"' if d.get("hero_plaatshouder") else ""
     extra = d.get("extra_blok", "")
+    if d.get("maten_blok"):
+        extra += MATEN_BLOK
 
     return f"""<!DOCTYPE html>
 <html lang="nl">
@@ -464,7 +504,7 @@ def pagina(d, alle, stijl, kop, staart, orders, quotes):
 <section class="dg-sectie grijs" id="toepassingen" aria-labelledby="dg-sub-kop">
   <div class="dg-wrap">
     <div class="dg-kop"><h2 id="dg-sub-kop">{e(d["sub_kop"])}</h2></div>
-    <div class="dg-toep">{"".join(toep)}</div>
+    <div class="dg-toep{' vier' if len(toep) == 4 else ''}">{"".join(toep)}</div>
   </div>
 </section>
 {extra}

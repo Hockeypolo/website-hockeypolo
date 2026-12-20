@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "segment": "studenten",
+    "tekst": "Hockeypolo leverde onze sportshirts en hoodies binnen twee weken, precies op tijd voor de KWF Bruggenloop. Aanrader voor elk dispuut.",
+    "naam": "Dispuut Keizersnee",
+    "functie": "",
+    "organisatie": "R.S.C./R.V.S.V."
+  },
+  {
+    "segment": "studenten",
+    "tekst": "Onze lustrumvlag is prachtig geworden. Hockeypolo denkt echt mee en levert altijd op tijd. Geen omwegen, gewoon goed werk.",
+    "naam": "Dispuut Botlek",
+    "functie": "",
+    "organisatie": "R.S.C./R.V.S.V."
+  },
+  {
+    "segment": "studenten",
+    "tekst": "Ter ere van ons lustrum wilden we een sweater die écht bijzonder was. Het resultaat wordt nu nog dagelijks gedragen door leden. Dat zegt genoeg.",
+    "naam": "M.V. Beerkens",
+    "functie": "",
+    "organisatie": "S.C.D. Apollo"
+  }
+]
