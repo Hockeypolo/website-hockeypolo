@@ -360,6 +360,28 @@
     .nav-voorwie-menu a:hover span { color: var(--gray-600, #555); }
     .nav-links:has(.nav-voorwie) { gap: 24px; }
     .mobile-menu-doelgroep { color: var(--green) !important; }
+    /* ═══ MENU-FOOTER (scripts/zet-menu-footer.py) ═══ */
+    .nav-wa { display:inline-flex !important; align-items:center; justify-content:center; width:38px; height:38px; padding:0 !important; border-radius:50%; color:#0a0a0a !important; border:1.5px solid #e2e2e2; transition:background .2s, color .2s, border-color .2s; }
+    .nav-wa:hover { background:#25D366; border-color:#25D366; color:#fff !important; }
+    .nav-wa svg, .nav-wa-mobiel svg, .mobile-menu-wa svg { width:18px; height:18px; }
+    .nav-wa::after { display:none !important; }
+    .nav-wa-mobiel { display:none; }
+    .mobile-menu-kop { display:block; padding:18px 0 4px; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#999; }
+    .mobile-menu-doelgroep span { display:block; font-size:12.5px; font-weight:400; color:#888; letter-spacing:0; text-transform:none; margin-top:2px; }
+    .mobile-menu-wa { display:flex !important; align-items:center; gap:10px; }
+    .footer-grid.footer-grid-5 { grid-template-columns:1.5fr 1fr 1fr 1fr 1.4fr; gap:40px; }
+    .footer-col span { display:block; font-size:14px; line-height:1.5; color:rgba(255,255,255,.4); margin-bottom:9px; }
+    .footer-benjamin { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+    .footer-benjamin > span:last-child { margin:0; color:rgba(255,255,255,.55); font-size:13px; }
+    .footer-benjamin strong { display:block; color:#fff; font-size:14px; }
+    .footer-col .footer-benjamin-foto { width:44px; height:44px; border-radius:50%; flex-shrink:0; margin:0; background:var(--green, #00A652); color:#fff; display:grid; place-items:center; font-weight:700; font-size:18px; overflow:hidden; }
+    .footer-bottom a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+    @media (max-width:1024px) { .footer-grid.footer-grid-5 { grid-template-columns:1fr 1fr 1fr; } .footer-grid-5 > div:first-child, .footer-grid-5 > .footer-contact { grid-column:1 / -1; } }
+    @media (max-width:640px) {
+      .nav-wa-mobiel { display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; margin-left:auto; margin-right:6px; border-radius:50%; color:#0a0a0a; }
+      .footer-grid.footer-grid-5 { grid-template-columns:1fr 1fr; gap:28px; }
+    }
+    /* einde MENU-FOOTER */
   </style>
 </head>
 <body data-product="vlaggen">
@@ -377,42 +399,33 @@
   <a class="nav-logo" href="/"><img src="/fotomateriaal/partner-logos/logo_hockeypolo.png" alt="Hockeypolo" class="nav-logo-img" /></a>
   <div class="nav-right">
     <ul class="nav-links">
-      <li><a href="/">Home</a></li>
-      <li class="nav-voorwie"><button type="button" class="nav-voorwie-knop" aria-expanded="false" aria-haspopup="true">Voor wie <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><div class="nav-voorwie-menu"><a href="/bedrijven">Voor bedrijven<span>Bedrijfskleding en merchandise</span></a><a href="/studenten">Voor studenten<span>Disputen, lustrum en skireis</span></a><a href="/evenementen">Voor evenementen<span>Sportevents, festivals, beurzen</span></a></div></li>
-      <li><a href="/producten">Producten</a></li>
-      <li><a href="/projecten">Projecten</a></li>
-      <li><a href="/blog">Blog</a></li>
-      <li><a href="/over-ons">Over Ons</a></li>
-      <li><a href="/faq">F.A.Q.</a></li>
-      <li><a href="/contact">Contact</a></li>
-      <li><a class="nav-cta" href="/aanvraag">Start Project</a></li>
+      <li class="nav-voorwie"><button type="button" class="nav-voorwie-knop" aria-expanded="false" aria-haspopup="true">Voor wie <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><div class="nav-voorwie-menu"><a href="/bedrijven">Bedrijven<span>Bedrijfskleding en merch voor je team</span></a><a href="/studenten">Studenten<span>Dispuut, lustrum of skireis</span></a><a href="/evenementen">Evenementen<span>Festivals, runs en toernooien</span></a></div></li>
+      <li><a href="/producten" id="nav-producten">Producten</a></li>
+      <li><a href="/projecten" id="nav-impressies">Projecten</a></li>
+      <li><a href="/over-ons" id="nav-overons">Over ons</a></li>
+      <li><a class="nav-cta" href="/aanvraag">Offerte aanvragen</a></li>
+      <li><a class="nav-wa" href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener" aria-label="WhatsApp Benjamin" title="WhatsApp Benjamin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a></li>
     </ul>
       <button class="zoek-knop" id="zoek-knop" aria-label="Zoek in het assortiment">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       </button>
-
-    <div class="nav-socials">
-      <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="nav-soc" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="nav-soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
-    </div>
   </div>
+  <a class="nav-wa-mobiel" href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener" aria-label="WhatsApp Benjamin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
   <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu openen">
     <span class="ham-bar"></span><span class="ham-bar"></span><span class="ham-bar"></span>
   </button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
   <a class="mobile-menu-item mobile-menu-zoek" href="#" onclick="var m=document.getElementById('mobile-menu');if(m.classList.contains('open'))toggleMobileMenu();document.getElementById('zoek-knop').click();return false;"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Zoeken</a>
-  <a class="mobile-menu-item" href="/">Home</a>
-  <a class="mobile-menu-item mobile-menu-doelgroep" href="/bedrijven">Voor bedrijven</a>
-  <a class="mobile-menu-item mobile-menu-doelgroep" href="/studenten">Voor studenten</a>
-  <a class="mobile-menu-item mobile-menu-doelgroep" href="/evenementen">Voor evenementen</a>
+  <span class="mobile-menu-kop">Voor wie</span>
+  <a class="mobile-menu-item mobile-menu-doelgroep" href="/bedrijven">Bedrijven<span>Bedrijfskleding en merch voor je team</span></a>
+  <a class="mobile-menu-item mobile-menu-doelgroep" href="/studenten">Studenten<span>Dispuut, lustrum of skireis</span></a>
+  <a class="mobile-menu-item mobile-menu-doelgroep" href="/evenementen">Evenementen<span>Festivals, runs en toernooien</span></a>
   <a class="mobile-menu-item" href="/producten">Producten</a>
   <a class="mobile-menu-item" href="/projecten">Projecten</a>
-  <a class="mobile-menu-item" href="/blog">Blog</a>
-  <a class="mobile-menu-item" href="/over-ons">Over Ons</a>
-  <a class="mobile-menu-item" href="/faq">F.A.Q.</a>
-  <a class="mobile-menu-item" href="/contact">Contact</a>
-  <a class="mobile-menu-item mobile-menu-cta" href="/aanvraag">Start Project →</a>
+  <a class="mobile-menu-item" href="/over-ons">Over ons</a>
+  <a class="mobile-menu-item mobile-menu-cta" href="/aanvraag">Offerte aanvragen →</a>
+  <a class="mobile-menu-item mobile-menu-wa" href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg> WhatsApp Benjamin</a>
 </div>
 
 <div class="page">
@@ -490,17 +503,15 @@
 
 <!-- ═══ FOOTER ═══ -->
 <footer>
-  <div class="footer-grid">
-    <div>
-      <div class="footer-logo"><img src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div>
-      <p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p>
+  <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
-    <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-    <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-    <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
-  </div>
   <div class="footer-bottom">
-    <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+    <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
     <div class="footer-socials">
       <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
       <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>

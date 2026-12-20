@@ -92,9 +92,16 @@
     var knopTekst = houder.getAttribute('data-knop') || 'Offerte aanvragen';
     var opties = '<option value="">Maak een keuze…</option>' + HOE.map(function (h) { return '<option>' + esc(h) + '</option>'; }).join('');
 
+    var vraagSegment = bepaalSegment(houder.getAttribute('data-segment')) === 'onbekend';
     var form = el('form', { class: 'hpa', novalidate: '', autocomplete: 'on' });
     form.innerHTML =
       '<div class="hpa-grid">' +
+        (vraagSegment
+          ? '<div class="hpa-veld breed"><label for="' + id('voorwie') + '">Voor wie is het?</label>' +
+            '<select id="' + id('voorwie') + '" name="voor_wie"><option value="">Maak een keuze…</option>' +
+            '<option value="bedrijven">Bedrijf of organisatie</option><option value="studenten">Studenten (dispuut, vereniging, lustrum)</option>' +
+            '<option value="evenementen">Evenement (festival, run, toernooi)</option><option value="onbekend">Anders</option></select></div>'
+          : '') +
         '<div class="hpa-veld"><label for="' + id('naam') + '">Naam</label>' +
           '<input type="text" id="' + id('naam') + '" name="naam" autocomplete="name" required></div>' +
         '<div class="hpa-veld"><label for="' + id('org') + '">Organisatie <span class="hpa-opt">(optioneel)</span></label>' +
@@ -195,6 +202,8 @@
       knop.firstChild.nodeValue = bestanden.length ? 'Logo\'s uploaden… ' : 'Versturen… ';
 
       var segment = bepaalSegment(houder.getAttribute('data-segment'));
+      var gekozen = form.elements.voor_wie && form.elements.voor_wie.value;
+      if (segment === 'onbekend' && SEGMENTEN.indexOf(gekozen) !== -1) segment = gekozen;
       var data = {
         type: 'aanvraag',
         naam: veld('naam').value.trim(),

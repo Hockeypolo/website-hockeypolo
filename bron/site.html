@@ -3964,6 +3964,45 @@
 .bedankt-terug a{color:inherit}
 @media (max-width:640px){.bedankt-meer .btn,.bedankt-wa-knop{width:100%;justify-content:center}}
 
+  
+    /* ═══ HOMEPAGE (stap 5) ═══ */
+    .hero-h1.hero-h1-partner { font-size: clamp(40px, 4.4vw, 66px); line-height: 1.04; }
+    .hero-h1-partner .hero-h1-rest { display: block; margin-top: 14px; font-size: .52em; line-height: 1.2; letter-spacing: -.02em; color: var(--green); }
+    .logo-band-label small { display: block; margin-top: 4px; font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: none; opacity: .7; }
+    .stagger-label { display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 99px; background: rgba(0,166,82,.1); color: #007a3d; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+    .home-offerte { text-align: left; }
+    .home-offerte-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: start; position: relative; z-index: 1; }
+    .home-offerte-info h2 { color: #fff; margin-bottom: 14px; }
+    .home-offerte-info p { color: rgba(255,255,255,.65); }
+    .home-offerte .cta-trust { justify-content: flex-start; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .home-benjamin { display: flex; align-items: center; gap: 14px; margin: 24px 0; color: rgba(255,255,255,.65); font-size: 14px; }
+    .home-benjamin strong { display: block; color: #fff; font-size: 16px; }
+    .home-benjamin-foto { width: 60px; height: 60px; border-radius: 50%; flex-shrink: 0; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 24px; overflow: hidden; }
+    .home-offerte-form { background: #fff; color: #0a0a0a; border-radius: 18px; padding: 32px; }
+    @media (max-width: 1024px) { .home-offerte-grid { grid-template-columns: 1fr; gap: 28px; } }
+    @media (max-width: 640px) { .home-offerte-form { padding: 22px 18px; } #page-home .hero-h1.hero-h1-partner { font-size: 36px; } #page-home .hero-h1-partner .hero-h1-rest { color: #8ef0b6; text-shadow: 0 1px 12px rgba(0,0,0,.5); } }
+    /* ═══ MENU-FOOTER (scripts/zet-menu-footer.py) ═══ */
+    .nav-wa { display:inline-flex !important; align-items:center; justify-content:center; width:38px; height:38px; padding:0 !important; border-radius:50%; color:#0a0a0a !important; border:1.5px solid #e2e2e2; transition:background .2s, color .2s, border-color .2s; }
+    .nav-wa:hover { background:#25D366; border-color:#25D366; color:#fff !important; }
+    .nav-wa svg, .nav-wa-mobiel svg, .mobile-menu-wa svg { width:18px; height:18px; }
+    .nav-wa::after { display:none !important; }
+    .nav-wa-mobiel { display:none; }
+    .mobile-menu-kop { display:block; padding:18px 0 4px; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#999; }
+    .mobile-menu-doelgroep span { display:block; font-size:12.5px; font-weight:400; color:#888; letter-spacing:0; text-transform:none; margin-top:2px; }
+    .mobile-menu-wa { display:flex !important; align-items:center; gap:10px; }
+    .footer-grid.footer-grid-5 { grid-template-columns:1.5fr 1fr 1fr 1fr 1.4fr; gap:40px; }
+    .footer-col span { display:block; font-size:14px; line-height:1.5; color:rgba(255,255,255,.4); margin-bottom:9px; }
+    .footer-benjamin { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+    .footer-benjamin > span:last-child { margin:0; color:rgba(255,255,255,.55); font-size:13px; }
+    .footer-benjamin strong { display:block; color:#fff; font-size:14px; }
+    .footer-col .footer-benjamin-foto { width:44px; height:44px; border-radius:50%; flex-shrink:0; margin:0; background:var(--green, #00A652); color:#fff; display:grid; place-items:center; font-weight:700; font-size:18px; overflow:hidden; }
+    .footer-bottom a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+    @media (max-width:1024px) { .footer-grid.footer-grid-5 { grid-template-columns:1fr 1fr 1fr; } .footer-grid-5 > div:first-child, .footer-grid-5 > .footer-contact { grid-column:1 / -1; } }
+    @media (max-width:640px) {
+      .nav-wa-mobiel { display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; margin-left:auto; margin-right:6px; border-radius:50%; color:#0a0a0a; }
+      .footer-grid.footer-grid-5 { grid-template-columns:1fr 1fr; gap:28px; }
+    }
+    /* einde MENU-FOOTER */
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
 
@@ -3992,29 +4031,18 @@
   <div class="nav-logo" onclick="showPage('home')" style="cursor:pointer"><img src="/fotomateriaal/partner-logos/logo_hockeypolo.png" alt="Hockeypolo" class="nav-logo-img" /></div>
   <div class="nav-right">
     <ul class="nav-links">
-      <li><a href="/" id="nav-home">Home</a></li>
-      <li class="nav-voorwie"><button type="button" class="nav-voorwie-knop" aria-expanded="false" aria-haspopup="true">Voor wie <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><div class="nav-voorwie-menu"><a href="/bedrijven">Voor bedrijven<span>Bedrijfskleding en merchandise</span></a><a href="/studenten">Voor studenten<span>Disputen, lustrum en skireis</span></a><a href="/evenementen">Voor evenementen<span>Sportevents, festivals, beurzen</span></a></div></li>
+      <li class="nav-voorwie"><button type="button" class="nav-voorwie-knop" aria-expanded="false" aria-haspopup="true">Voor wie <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><div class="nav-voorwie-menu"><a href="/bedrijven">Bedrijven<span>Bedrijfskleding en merch voor je team</span></a><a href="/studenten">Studenten<span>Dispuut, lustrum of skireis</span></a><a href="/evenementen">Evenementen<span>Festivals, runs en toernooien</span></a></div></li>
       <li><a href="/producten" id="nav-producten">Producten</a></li>
       <li><a href="/projecten" id="nav-impressies">Projecten</a></li>
-      <li><a href="/blog" id="nav-blog">Blog</a></li>
-      <li><a href="/over-ons" id="nav-overons">Over Ons</a></li>
-      <li><a href="/faq" id="nav-faq">F.A.Q.</a></li>
-      <li><a href="/contact" id="nav-contact">Contact</a></li>
-      <li><a class="nav-cta" href="/aanvraag">Start Project</a></li>
+      <li><a href="/over-ons" id="nav-overons">Over ons</a></li>
+      <li><a class="nav-cta" href="/aanvraag">Offerte aanvragen</a></li>
+      <li><a class="nav-wa" href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener" aria-label="WhatsApp Benjamin" title="WhatsApp Benjamin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a></li>
     </ul>
       <button class="zoek-knop" id="zoek-knop" aria-label="Zoek in het assortiment">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       </button>
-
-    <div class="nav-socials">
-      <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="nav-soc" aria-label="Instagram">
-        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="nav-soc" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-      </a>
-    </div>
   </div>
+  <a class="nav-wa-mobiel" href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener" aria-label="WhatsApp Benjamin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
   <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu openen">
     <span class="ham-bar"></span>
     <span class="ham-bar"></span>
@@ -4023,17 +4051,15 @@
 </nav>
 <div class="mobile-menu" id="mobile-menu">
   <a class="mobile-menu-item mobile-menu-zoek" href="#" onclick="var m=document.getElementById('mobile-menu');if(m.classList.contains('open'))toggleMobileMenu();document.getElementById('zoek-knop').click();return false;"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Zoeken</a>
-  <a href="/" class="mobile-menu-item">Home</a>
-  <a class="mobile-menu-item mobile-menu-doelgroep" href="/bedrijven">Voor bedrijven</a>
-  <a class="mobile-menu-item mobile-menu-doelgroep" href="/studenten">Voor studenten</a>
-  <a class="mobile-menu-item mobile-menu-doelgroep" href="/evenementen">Voor evenementen</a>
-  <a href="/producten" class="mobile-menu-item">Producten</a>
-  <a href="/projecten" class="mobile-menu-item">Projecten</a>
-  <a href="/blog" class="mobile-menu-item">Blog</a>
-  <a href="/over-ons" class="mobile-menu-item">Over Ons</a>
-  <a href="/faq" class="mobile-menu-item">F.A.Q.</a>
-  <a href="/contact" class="mobile-menu-item">Contact</a>
-  <a class="mobile-menu-item mobile-menu-cta" href="/aanvraag">Start Project →</a>
+  <span class="mobile-menu-kop">Voor wie</span>
+  <a class="mobile-menu-item mobile-menu-doelgroep" href="/bedrijven">Bedrijven<span>Bedrijfskleding en merch voor je team</span></a>
+  <a class="mobile-menu-item mobile-menu-doelgroep" href="/studenten">Studenten<span>Dispuut, lustrum of skireis</span></a>
+  <a class="mobile-menu-item mobile-menu-doelgroep" href="/evenementen">Evenementen<span>Festivals, runs en toernooien</span></a>
+  <a class="mobile-menu-item" href="/producten">Producten</a>
+  <a class="mobile-menu-item" href="/projecten">Projecten</a>
+  <a class="mobile-menu-item" href="/over-ons">Over ons</a>
+  <a class="mobile-menu-item mobile-menu-cta" href="/aanvraag">Offerte aanvragen →</a>
+  <a class="mobile-menu-item mobile-menu-wa" href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg> WhatsApp Benjamin</a>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════
@@ -4052,17 +4078,16 @@
         <div class="trust-pill trust-pill-neutral">Ieder design mogelijk</div>
       </div>
 
-      <h1 class="hero-h1">
-        <span class="line"><span>Maak indruk</span></span>
-        <span class="line"><span>met jouw</span></span>
+      <h1 class="hero-h1 hero-h1-partner">
+        <span class="line"><span>Jouw merchandise&shy;partner.</span></span>
+        <span class="hero-h1-rest">Van het eerste ontwerp tot de laatste bestelling.</span>
       </h1>
-      <span class="hero-accent">Merchandise</span>
 
-      <p class="hero-sub">Voor elke gelegenheid en elke groep.<span class="hero-sub-extra"> Van ontwerp tot levering, zorgvuldig, snel en volledig op maat.</span></p>
+      <p class="hero-sub">Kleding en merchandise met jullie logo voor bedrijven, studenten en evenementen. Sinds 2005, vanuit Rotterdam.</p>
 
       <div class="hero-btns">
         <a href="/aanvraag" class="btn btn-black">
-          Start project
+          Offerte aanvragen
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
         </a>
         <a href="/producten" class="btn btn-outline">Bekijk producten</a>
@@ -4129,17 +4154,17 @@
     <div class="doelgroep-grid">
       <a class="doelgroep-tegel" href="/bedrijven">
         <img src="/fotomateriaal/doelgroepen/bedrijven-tegel.webp" alt="Team van The Meat Boys in sweaters met logo" width="700" height="525" loading="eager" decoding="async">
-        <span class="doelgroep-tekst"><strong>Voor bedrijven</strong><span>Bedrijfskleding en merch met logo</span></span>
+        <span class="doelgroep-tekst"><strong>Bedrijven</strong><span>Bedrijfskleding en merch voor je team</span></span>
         <span class="doelgroep-pijl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg></span>
       </a>
       <a class="doelgroep-tegel" href="/studenten">
         <img src="/fotomateriaal/doelgroepen/studenten-tegel.webp" alt="Student met skireis-sjaal van Botlek en Apache" width="700" height="525" loading="eager" decoding="async">
-        <span class="doelgroep-tekst"><strong>Voor studenten</strong><span>Dispuut, lustrum of skireis</span></span>
+        <span class="doelgroep-tekst"><strong>Studenten</strong><span>Dispuut, lustrum of skireis</span></span>
         <span class="doelgroep-pijl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg></span>
       </a>
       <a class="doelgroep-tegel" href="/evenementen">
         <img src="/fotomateriaal/doelgroepen/evenementen-tegel.webp" alt="Lopers in sportshirts tijdens de KWF Bruggenloop" width="700" height="525" loading="eager" decoding="async">
-        <span class="doelgroep-tekst"><strong>Voor evenementen</strong><span>Shirts, schorten en vlaggen</span></span>
+        <span class="doelgroep-tekst"><strong>Evenementen</strong><span>Festivals, runs en toernooien</span></span>
         <span class="doelgroep-pijl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg></span>
       </a>
     </div>
@@ -4148,7 +4173,7 @@
 
   <!-- ═══════════════ LOGO BAND ═══════════════ -->
     <div class="logo-band">
-    <span class="logo-band-label">Vertrouwd door</span>
+    <span class="logo-band-label">Zij gingen je voor<small>500+ projecten sinds 2005</small></span>
     <div class="logo-band-sep"></div>
     <div class="marquee-wrap">
       <div class="marquee-track">
@@ -4184,12 +4209,12 @@
     </div>
   </div>
 
-  <!-- ═══════════════ WAAR WIJ VOOR STAAN ═══════════════ -->
+  <!-- ═══════════════ PARTNERBELOFTES ═══════════════ -->
   <section class="values">
     <div class="values-left reveal">
-      <span class="section-label">Onze waarden</span>
-      <h2>Waar wij<br>voor <em>staan</em></h2>
-      <p>Als studenten begonnen we in 2005 met een simpel idee: teamkleding die er écht uitziet. Inmiddels zijn we een begrip in Rotterdam en ver daarbuiten. Wat ons drijft is dezelfde no-nonsense aanpak als op dag één: duidelijke afspraken, vaste kwaliteit, en de overtuiging dat elk team verdient om er professioneel uit te zien.</p>
+      <span class="section-label">Waarom Hockeypolo</span>
+      <h2>Een partner,<br><em>geen webshop</em></h2>
+      <p>Al sinds 2005 maken we kleding en merchandise voor bedrijven, studentenverenigingen en evenementen. Je hebt één aanspreekpunt, we onthouden wat je eerder bestelde en we denken vooruit, zodat je merch er altijd op tijd is.</p>
       <a href="/over-ons" class="btn btn-outline" style="width:fit-content">Meer over ons
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
       </a>
@@ -4198,31 +4223,31 @@
     <div class="values-grid">
       <div class="value-card reveal">
         <div class="value-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>
         </div>
-        <div class="value-title">20 Jaar Ervaring</div>
-        <div class="value-text">Al twee decennia leveren wij merchandise aan corporates, goede doelen en studenten&shy;verenigingen.</div>
+        <div class="value-title">Eén vast aanspreekpunt</div>
+        <div class="value-text">Benjamin helpt je van het eerste ontwerp tot de laatste bestelling. Geen callcenter, geen doorverwijzingen.</div>
       </div>
       <div class="value-card reveal">
         <div class="value-icon">
-          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M5 15a7 7 0 0 0 12 3M19 9a7 7 0 0 0-12-3"/></svg>
         </div>
-        <div class="value-title">Snel & Betrouwbaar</div>
-        <div class="value-text">Directe communicatie en een betrouwbaar proces garanderen een snelle levering van jouw bestelling.</div>
+        <div class="value-title">Nabestellen met hetzelfde ontwerp</div>
+        <div class="value-text">We bewaren je ontwerp en kleuren, zodat een nabestelling precies hetzelfde wordt.</div>
       </div>
       <div class="value-card reveal">
         <div class="value-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/></svg>
         </div>
-        <div class="value-title">Beste Prijs-Kwaliteit</div>
-        <div class="value-text">Uitstekende kwaliteit voor een betaalbare prijs. Je betaalt nooit te veel voor jouw merch.</div>
+        <div class="value-title">Meedenken over een jaarplanning</div>
+        <div class="value-text">Vaste momenten zoals een lustrum, beurs of nieuwe lichting? We plannen ze samen vooruit.</div>
       </div>
       <div class="value-card reveal">
         <div class="value-icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>
         </div>
-        <div class="value-title">Volledig Op Maat</div>
-        <div class="value-text">Jouw unieke ontwerp op elk gewenst product. Dé one-stop-shop voor merchandise.</div>
+        <div class="value-title">Levering op meerdere adressen</div>
+        <div class="value-text">Naar één adres, naar meerdere locaties of per persoon verpakt. Jij kiest.</div>
       </div>
     </div>
   </section>
@@ -4458,54 +4483,23 @@
     </div>
   </section>
 
-  <!-- ═══════════════ INSTAGRAM ═══════════════ -->
-  <section class="instagram-section">
-    <div class="instagram-head reveal">
-      <span class="section-label">VOLG ONS OP INSTAGRAM</span>
-      <h2>Inspiratie uit de <em>praktijk</em></h2>
-      <p>Bekijk onze laatste projecten en creaties op Instagram.</p>
-    </div>
-    <div class="instagram-widget-wrap reveal">
-      <!-- LightWidget WIDGET -->
-      <script src="https://cdn.lightwidget.com/widgets/lightwidget.js" async></script>
-      <iframe src="https://cdn.lightwidget.com/widgets/a12cd0a1f4b25b7ebda3989e02e5eeaf.html" scrolling="no" allowtransparency="true" loading="lazy" class="lightwidget-widget" style="width:100%;border:0;overflow:hidden;"></iframe>
-    </div>
-    <div class="instagram-cta reveal">
-      <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        Volg @hockeypolo.rotterdam
-      </a>
-    </div>
-  </section>
-
-  <!-- ═══════════════ CTA ═══════════════ -->
-  <section class="cta-section">
-    <div class="cta-inner reveal">
-      <span class="section-label">Klaar om te starten?</span>
-      <h2>Start jouw <em>project</em><br>vandaag nog</h2>
-      <p>Vertel ons wat je nodig hebt. Wij nemen contact op en zorgen dat jouw merchandise er perfect uitziet, van ontwerp tot levering.</p>
-      <div class="cta-btns">
-        <a href="/aanvraag" class="btn btn-green">
-          Start project
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
-        </a>
-        <a href="/contact" class="btn btn-outline" style="color:white; border-color:rgba(255,255,255,.3)">Neem contact op</a>
-      </div>
-      <div class="cta-trust">
-        <div class="cta-trust-item">
-          <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-          Gratis ontwerp advies
-        </div>
-        <div class="cta-trust-item">
-          <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-          Snelle levering
-        </div>
-        <div class="cta-trust-item">
-          <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-          Digitale proef vooraf
+  <!-- ═══════════════ AFSLUITER: SNELLE AANVRAAG ═══════════════ -->
+  <section class="cta-section home-offerte" id="offerte">
+    <div class="home-offerte-grid">
+      <div class="home-offerte-info reveal">
+        <span class="section-label">Vrijblijvend</span>
+        <h2>Vraag een <em>offerte</em> aan</h2>
+        <p>Vertel kort wat je zoekt. Je krijgt binnen 1 werkdag een voorstel met prijs en levertijd.</p>
+        <div class="home-benjamin"><span class="home-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt bij Hockeypolo</span></div>
+        <div class="cta-trust">
+          <div class="cta-trust-item"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Gratis ontwerp</div>
+          <div class="cta-trust-item"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Digitale proef vooraf</div>
+          <div class="cta-trust-item"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Levering in 2–4 weken</div>
         </div>
       </div>
+      <div class="home-offerte-form"><div class="hp-aanvraag" data-formulier="Homepage"></div></div>
     </div>
+    <script src="/snelle-aanvraag.js" defer></script>
   </section>
 
   <!-- ═══════════════ FOOTER ═══════════════ -->
@@ -4517,14 +4511,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -5139,14 +5134,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -5296,14 +5292,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -5447,14 +5444,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -5542,14 +5540,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -5632,14 +5631,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -5714,14 +5714,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -5796,14 +5797,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -5934,14 +5936,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -6047,14 +6050,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -6241,14 +6245,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -6441,14 +6446,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -6691,14 +6697,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -6879,14 +6886,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -7010,14 +7018,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -7109,14 +7118,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -7172,14 +7182,15 @@
       </div>
       <div class="footer-newsletter-slot" data-newsletter-variant="footer"></div>
     </div>
-    <div class="footer-grid">
-      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Al 20+ jaar maatwerk in gepersonaliseerde merchandise. Van Rotterdam naar heel Nederland.</p></div>
-      <div class="footer-col"><h4>Navigatie</h4><a href="/">Home</a><a href="/producten">Producten</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/over-ons">Over Ons</a><a href="/faq">F.A.Q.</a><a href="/contact">Contact</a><a href="/privacyverklaring">Privacyverklaring</a></div>
-      <div class="footer-col"><h4>Assortiment</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a></div>
-      <div class="footer-col"><h4>Contact</h4><a>Pr. Julianalaan 78</a><a>3062 DL Rotterdam</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><a href="tel:+31614200114">+31 6 14200114</a><a>KvK 24375214</a><a>BTW-nummer NL814306639B01</a></div>
+    <div class="footer-grid footer-grid-5">
+      <div><div class="footer-logo"><img loading="lazy" decoding="async" src="/fotomateriaal/partner-logos/brand-logo-2.png" alt="Hockeypolo" style="height:52px;width:auto;display:block;margin-bottom:4px;" class="footer-logo-img"></div><p class="footer-desc">Jouw merchandisepartner. Kleding en merchandise met jullie logo, sinds 2005 vanuit Rotterdam.</p></div>
+      <div class="footer-col"><h4>Voor wie</h4><a href="/bedrijven">Bedrijven</a><a href="/studenten">Studenten</a><a href="/evenementen">Evenementen</a></div>
+      <div class="footer-col"><h4>Producten</h4><a href="/producten#kleding">Kleding</a><a href="/producten#accessoires">Accessoires</a><a href="/producten#promotie">Promotie</a><a href="/producten">Alle producten</a></div>
+      <div class="footer-col"><h4>Hockeypolo</h4><a href="/over-ons">Over ons</a><a href="/projecten">Projecten</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div class="footer-col footer-contact"><h4>Contact</h4><div class="footer-benjamin"><span class="footer-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</span><span><strong>Benjamin</strong>Je vaste aanspreekpunt</span></div><a href="tel:+31614200114">+31 6 14200114</a><a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a><span>Pr. Julianalaan 78, 3062 DL Rotterdam</span><span>KvK 24375214</span><span>btw NL814306639B01</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Hockeypolo · Alle rechten voorbehouden</span>
+      <span>© 2026 Hockeypolo · <a href="/privacyverklaring">Privacyverklaring</a></span>
       <div class="footer-socials">
         <a href="https://www.instagram.com/hockeypolo.rotterdam/" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://nl.linkedin.com/company/hockeypolo" target="_blank" rel="noopener" class="soc"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -9821,11 +9832,11 @@
 
   // ── Stagger Testimonials ─────────────────────────────────────────
   const staggerData = [
-    { text: "Goede kwaliteit en strak geregeld. Het ontwerp was snel afgestemd en het resultaat was precies zoals ik had gehoopt.", name: "T. Gehrels", org: "Privéklant", initials: "TG" },
-    { text: "Hockeypolo leverde onze sportshirts en hoodies binnen twee weken, precies op tijd voor de KWF Bruggenloop. Aanrader voor elk dispuut.", name: "Dispuut Keizersnee", org: "R.S.C./R.V.S.V.", initials: "DK" },
-    { text: "Onze lustrumvlag is prachtig geworden. Hockeypolo denkt echt mee en levert altijd op tijd. Geen omwegen, gewoon goed werk.", name: "Dispuut Botlek", org: "R.S.C./R.V.S.V.", initials: "BT" },
-    { text: "Ter ere van ons lustrum wilden we een sweater die écht bijzonder was. Het resultaat wordt nu nog dagelijks gedragen door leden. Dat zegt genoeg.", name: "M.V. Beerkens", org: "S.C.D. Apollo", initials: "MB" },
-    { text: "We laten ieder jaar onze blouses bedrukken bij Hockeypolo, dus ook dit jaar weer. De kwaliteit is goed en ze zijn betaalbaar.", name: "Dispuut Ruis", org: "R.S.C./R.V.S.V.", initials: "DR" },
+    { text: "Goede kwaliteit en strak geregeld. Het ontwerp was snel afgestemd en het resultaat was precies zoals ik had gehoopt.", name: "T. Gehrels", org: "Privéklant", initials: "TG", label: "Particulier" },
+    { text: "Hockeypolo leverde onze sportshirts en hoodies binnen twee weken, precies op tijd voor de KWF Bruggenloop. Aanrader voor elk dispuut.", name: "Dispuut Keizersnee", org: "R.S.C./R.V.S.V.", initials: "DK", label: "Studenten" },
+    { text: "Onze lustrumvlag is prachtig geworden. Hockeypolo denkt echt mee en levert altijd op tijd. Geen omwegen, gewoon goed werk.", name: "Dispuut Botlek", org: "R.S.C./R.V.S.V.", initials: "BT", label: "Studenten" },
+    { text: "Ter ere van ons lustrum wilden we een sweater die écht bijzonder was. Het resultaat wordt nu nog dagelijks gedragen door leden. Dat zegt genoeg.", name: "M.V. Beerkens", org: "S.C.D. Apollo", initials: "MB", label: "Studenten" },
+    { text: "We laten ieder jaar onze blouses bedrukken bij Hockeypolo, dus ook dit jaar weer. De kwaliteit is goed en ze zijn betaalbaar.", name: "Dispuut Ruis", org: "R.S.C./R.V.S.V.", initials: "DR", label: "Studenten" },
   ];
   let staggerActive = 0;
 
@@ -9863,6 +9874,7 @@
           <div>
             <div class="stagger-author-name">${d.name}</div>
             <div class="stagger-author-org">${d.org}</div>
+            ${d.label ? `<span class="stagger-label">${d.label}</span>` : ''}
           </div>
         </div>`;
       container.appendChild(card);
@@ -9925,14 +9937,14 @@
   <div id="wa-popup" role="dialog" aria-label="WhatsApp contact">
     <div class="wa-header">
       <div>
-        <div class="wa-header-title">Chat met ons</div>
-        <div class="wa-header-sub">Normaal binnen 1 werkdag</div>
+        <div class="wa-header-title">WhatsApp Benjamin</div>
+        <div class="wa-header-sub">Reactie binnen 1 werkdag</div>
       </div>
       <button class="wa-close" id="wa-close" aria-label="Sluiten">&#x2715;</button>
     </div>
     <div class="wa-body">
-      <p>Heb je een vraag over een bestelling, offerte of product? Julius helpt je graag via WhatsApp.</p>
-      <a href="https://wa.me/31614200114" target="_blank" rel="noopener">Open WhatsApp</a>
+      <p>Benjamin helpt je via WhatsApp. Reactie binnen 1 werkdag.</p>
+      <a href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20een%20vraag." target="_blank" rel="noopener">Open WhatsApp</a>
     </div>
   </div>
   <button id="wa-fab" aria-label="WhatsApp openen">
@@ -9984,7 +9996,7 @@
     return r;
   };
   cta.addEventListener('click', function() {
-    window.showPage('contact');
+    window.location.href = '/aanvraag';
   });
 })();
 </script>
@@ -10072,7 +10084,7 @@
   }
   function magTonen() {
     if (shown || alGezien()) return false;
-    if (window.hpViaAdvertentie && window.hpViaAdvertentie()) return false;
+    if (window.hpHeeftCampagne && window.hpHeeftCampagne()) return false;   // advertentie of UTM
     if (NIET_OP.indexOf(huidigePagina()) !== -1) return false;
     if (document.querySelector('.hp-cookie.zichtbaar')) return false;
     if (window.hpCookieKeuze && !window.hpCookieKeuze()) return false;
@@ -10100,7 +10112,7 @@
     if (e.key === 'Escape' && overlay.classList.contains('open')) closePopup();
   });
 
-  if (alGezien() || (window.hpViaAdvertentie && window.hpViaAdvertentie())) return;
+  if (alGezien() || (window.hpHeeftCampagne && window.hpHeeftCampagne())) return;
 
   // Timer: na 30 seconden op de site. Staat de bezoeker dan op een pagina waar
   // de pop-up niet mag (of is de cookiemelding nog open), dan bij de volgende

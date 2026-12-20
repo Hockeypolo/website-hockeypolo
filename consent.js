@@ -377,4 +377,10 @@
   } else {
     opDomKlaar();
   }
+
+  // Vaste balk onderaan op mobiel (Offerte aanvragen + WhatsApp)
+  var balk = document.createElement('script');
+  balk.src = '/hp-balk.js';
+  balk.defer = true;
+  document.head.appendChild(balk);
 })();
