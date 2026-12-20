@@ -18,11 +18,15 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from doelgroepteksten import DOELGROEPEN, HOE_GEVONDEN, VERBORGEN_PRODUCTEN, WERKWIJZE  # noqa: E402
+from doelgroepteksten import BELOFTES, DOELGROEPEN, VERBORGEN_PRODUCTEN, WERKWIJZE  # noqa: E402
+import urllib.parse  # noqa: E402
 
 WORTEL = Path(__file__).resolve().parent.parent
 BRON = WORTEL / "producten-polos.html"
 DATA = WORTEL / "producten-data.js"
+ORDERS = WORTEL / "data" / "voorbeeldorders.json"
+QUOTES = WORTEL / "data" / "quotes.json"
+WA = "31614200114"
 SITE = "https://www.hockeypolo.com"
 FOTO = "/fotomateriaal/doelgroepen/"
 
@@ -37,7 +41,31 @@ def producten():
     return {p["slug"]: p for p in lijst}
 
 
-def productkaart(slug, alle, namen):
+def lees_json(pad):
+    return json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else []
+
+
+def euro(x):
+    return f"{float(x):,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")
+
+
+def voorbeeldkaart(o):
+    foto = (f'<span class="dg-order-foto"><img src="{e(o["foto"])}" alt="{e(o["product"])}" loading="lazy" width="600" height="450"></span>'
+            if o.get("foto") else "")
+    klant = f'<span class="dg-order-klant">{e(o["klant"])}</span>' if o.get("klant") else ""
+    return (f'<article class="dg-order">{foto}<div>{klant}<h3>{e(o["product"])}</h3>'
+            f'<p>{e(str(o["aantal"]))} stuks · {e(o["techniek"])}</p>'
+            f'<p class="dg-order-prijs">± € {euro(o["prijsPerStuk"])} <span>per stuk</span></p></div></article>')
+
+
+WA_ICOON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>'
+
+
+def wa_link(tekst):
+    return f"https://wa.me/{WA}?text={urllib.parse.quote(tekst)}"
+
+
+def productkaart(slug, alle, namen, segment=""):
     if slug in alle:
         p = alle[slug]
         k = p["kleuren"][0]
@@ -46,7 +74,7 @@ def productkaart(slug, alle, namen):
     else:
         naam, minimum, foto = VERBORGEN_PRODUCTEN[slug]
     naam = namen.get(slug, naam)
-    return (f'<a class="dg-product" href="/producten/{slug}">'
+    return (f'<a class="dg-product" href="/producten/{slug}?doelgroep={segment}">'
             f'<span class="dg-product-foto"><img src="{foto}" alt="{e(naam)}" loading="lazy" width="600" height="600"></span>'
             f'<span class="dg-product-naam">{e(naam)}</span>'
             f'<span class="dg-product-min">Vanaf {minimum} stuks</span></a>'), naam
@@ -139,7 +167,7 @@ CSS = """
     .dg-sub-acties { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
     .dg-sub-link { font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 
-    .dg-stappen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: stap; list-style: none; }
+    .dg-stappen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: stap; list-style: none; }
     .dg-stap { background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; padding: 22px 20px; }
     .dg-stap::before { counter-increment: stap; content: counter(stap); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 14px; margin-bottom: 14px; }
     .dg-stap h3 { font-family: var(--font-head); font-size: 16px; letter-spacing: -.02em; margin-bottom: 6px; }
@@ -189,10 +217,57 @@ CSS = """
     .dg-privacy { font-size: 12.5px; line-height: 1.6; color: var(--gray-600); }
     .dg-privacy a { color: var(--green); text-decoration: underline; }
 
+    /* Stap 3: logobalk, voorbeeldorders, toepassingen, beloftes, quotes, Benjamin */
+    .dg-logobalk { padding: 28px 0; border-bottom: 1px solid var(--gray-200); }
+    .dg-logobalk .dg-wrap { display: flex; align-items: center; gap: 24px 48px; flex-wrap: wrap; }
+    .dg-logobalk-label { font-family: var(--font-head); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-600); }
+    .dg-logobalk .dg-logos { padding: 0; border: 0; margin: 0; gap: 20px 40px; flex: 1; }
+    .dg-orders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .dg-order { border: 1px solid var(--gray-200); border-radius: 14px; overflow: hidden; background: var(--white); }
+    .dg-order-foto { display: block; aspect-ratio: 4 / 3; background: var(--gray-100); }
+    .dg-order-foto img { width: 100%; height: 100%; object-fit: cover; }
+    .dg-order div { padding: 18px 20px 20px; }
+    .dg-order-klant { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gray-600); }
+    .dg-order h3 { font-family: var(--font-head); font-size: 19px; letter-spacing: -.02em; margin: 4px 0 6px; }
+    .dg-order p { font-size: 14.5px; color: var(--gray-600); }
+    .dg-order .dg-order-prijs { margin-top: 12px; font-family: var(--font-head); font-size: 22px; font-weight: 700; color: var(--black); }
+    .dg-order-prijs span { font-family: var(--font-body); font-size: 14px; font-weight: 400; color: var(--gray-600); }
+    .dg-orders-noot { margin-top: 18px; font-size: 14.5px; color: var(--gray-600); }
+    .dg-toep { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .dg-toep article { display: flex; flex-direction: column; border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden; background: var(--white); }
+    .dg-toep .dg-sub-foto { border-radius: 0; }
+    .dg-toep-tekst { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+    .dg-toep h3 { font-family: var(--font-head); font-size: 20px; letter-spacing: -.025em; margin-bottom: 8px; }
+    .dg-toep p { font-size: 14.5px; line-height: 1.65; color: var(--gray-600); margin-bottom: 14px; }
+    .dg-toep .dg-punten { margin-bottom: 18px; }
+    .dg-toep .dg-punten li { font-size: 14px; }
+    .dg-toep .dg-sub-acties { margin-top: auto; }
+    .dg-toep-link { font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--green); display: inline-flex; align-items: center; gap: 8px; }
+    .dg-toep-link svg { width: 14px; height: 14px; }
+    .dg-beloftes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .dg-belofte { background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; padding: 22px 20px; }
+    .dg-belofte svg { width: 22px; height: 22px; color: var(--green); margin-bottom: 12px; }
+    .dg-belofte h3 { font-family: var(--font-head); font-size: 16.5px; letter-spacing: -.02em; margin-bottom: 6px; }
+    .dg-belofte p { font-size: 14px; line-height: 1.6; color: var(--gray-600); }
+    .dg-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 28px; }
+    .dg-quote { margin: 0; background: var(--gray-50); border-radius: 14px; padding: 22px; }
+    .dg-quote p { font-size: 15.5px; line-height: 1.65; }
+    .dg-quote footer { margin-top: 12px; font-size: 13.5px; color: var(--gray-600); }
+    .dg-quote strong { color: var(--black); }
+    .dg-benjamin { display: flex; align-items: center; gap: 14px; margin: 4px 0 24px; }
+    .dg-benjamin-foto { width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; background: var(--green); color: #fff; display: grid; place-items: center; font-family: var(--font-head); font-size: 26px; font-weight: 700; overflow: hidden; }
+    .dg-benjamin-foto img { width: 100%; height: 100%; object-fit: cover; }
+    .dg-benjamin strong { display: block; font-family: var(--font-head); font-size: 17px; }
+    .dg-benjamin span { font-size: 14px; color: rgba(255,255,255,.65); }
+    .btn-wa svg { width: 18px; height: 18px; }
+    .dg-offerte-info .btn-wa { margin-top: 24px; }
+
     @media (max-width: 1024px) {
       .dg-wrap { padding: 0 40px; }
+      .dg-beloftes { grid-template-columns: repeat(2, 1fr); }
+      .dg-toep, .dg-orders { grid-template-columns: 1fr 1fr; }
       .dg-producten { grid-template-columns: repeat(3, 1fr); }
-      .dg-stappen { grid-template-columns: repeat(3, 1fr); }
+      .dg-stappen { grid-template-columns: repeat(2, 1fr); }
       .dg-offerte-grid { grid-template-columns: 1fr; gap: 32px; }
     }
     @media (max-width: 768px) {
@@ -200,13 +275,24 @@ CSS = """
       .dg-sectie { padding: 52px 0; }
       .dg-kop { margin-bottom: 24px; }
       .dg-hero-grid { grid-template-columns: 1fr; gap: 0; padding-top: 0; padding-bottom: 32px; }
-      .dg-hero-foto { order: -1; aspect-ratio: 16 / 9; border-radius: 16px; margin: 16px 0 24px; }
+      .dg-hero-grid > div:first-child { padding-top: 24px; }
+      .dg-hero-foto { aspect-ratio: 4 / 3; border-radius: 16px; margin: 24px 0 0; }
       .dg-hero .breadcrumb { display: none; }
       .dg-hero h1 { font-size: 36px; margin-bottom: 14px; }
       .dg-hero-intro { font-size: 15.5px; margin-bottom: 20px; }
-      .dg-hero-btns { display: grid; grid-template-columns: 1fr; margin-bottom: 20px; }
+      .dg-hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+      .dg-hero-btns .btn { padding-left: 10px; padding-right: 10px; }
       .dg-hero-btns .btn { justify-content: center; }
       .dg-feiten { flex-direction: column; gap: 8px; }
+      .dg-logobalk { padding: 20px 0; }
+      .dg-logobalk .dg-logos { gap: 16px 28px; }
+      .dg-logobalk .dg-logos img { max-height: 28px; }
+      .dg-toep, .dg-orders, .dg-beloftes { grid-template-columns: 1fr; gap: 14px; }
+      .dg-toep .dg-sub-foto { aspect-ratio: 16 / 9; }
+      .dg-toep-tekst { padding: 18px 18px 20px; }
+      .dg-beloftes { gap: 10px; }
+      .dg-belofte { display: grid; grid-template-columns: 22px 1fr; column-gap: 12px; padding: 16px; }
+      .dg-belofte svg { grid-row: span 2; margin: 1px 0 0; width: 20px; height: 20px; }
       .dg-tegels { grid-template-columns: 1fr; gap: 10px; }
       .dg-tegel { padding: 16px 18px; }
       .dg-producten { grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -227,41 +313,70 @@ CSS = """
 """
 
 
-def pagina(d, alle, stijl, kop, staart):
+def pagina(d, alle, stijl, kop, staart, orders, quotes):
     slug = d["slug"]
+    seg = d["segment"]
     url = f"{SITE}/{slug}"
     hero_foto, hero_alt, hw, hh = d["hero"]
+    wa = wa_link(d.get("whatsapp", "Hoi Benjamin, ik heb een vraag over een offerte."))
 
-    kaarten, namen = [], []
-    for s in d["producten"]:
-        k, n = productkaart(s, alle, d.get("productnamen", {}))
-        kaarten.append(k)
-        namen.append(n)
+    kaarten = [productkaart(s, alle, d.get("productnamen", {}), seg)[0] for s in d["producten"]]
 
-    tegels = "".join(
-        f'<a class="dg-tegel" href="#{s["id"]}" data-sub="{e(s["titel"])}"><strong>{e(s["titel"])} {PIJL}</strong>'
-        f'<span>{e(s["kort"])}</span></a>' for s in d["sub"])
-
-    subs = []
+    toep = []
     for s in d["sub"]:
         punten = "".join(f"<li>{VINK}<span>{e(p)}</span></li>" for p in s["punten"])
-        link = ""
-        if s.get("link"):
-            link = f'<a class="dg-sub-link" href="{s["link"][0]}">{e(s["link"][1])}</a>'
-        subs.append(
-            f'<article class="dg-sub" id="{s["id"]}">'
+        link = f'<a class="dg-sub-link" href="{s["link"][0]}">{e(s["link"][1])}</a>' if s.get("link") else ""
+        toep.append(
+            f'<article id="{s["id"]}">'
             f'<div class="dg-sub-foto"><img src="{fotopad(s["foto"])}" alt="{e(s["alt"])}" loading="lazy" width="800" height="600"></div>'
-            f'<div><h3>{e(s["titel"])}</h3><p>{e(s["tekst"])}</p><ul class="dg-punten">{punten}</ul>'
-            f'<div class="dg-sub-acties"><a class="btn btn-green" href="#offerte" data-sub="{e(s["titel"])}">Vraag een offerte aan {PIJL}</a>{link}</div></div>'
+            f'<div class="dg-toep-tekst"><h3>{e(s["titel"])}</h3><p>{e(s["tekst"])}</p><ul class="dg-punten">{punten}</ul>'
+            f'<div class="dg-sub-acties"><a class="dg-toep-link" href="#offerte" data-sub="{e(s["titel"])}">Vraag een offerte aan {PIJL}</a>{link}</div></div>'
             f'</article>')
 
     logos = "".join(
         f'<img src="/fotomateriaal/partner-logos/{f}" alt="{e(a)}" style="height:{h}px" loading="lazy">'
         for f, a, h in d["logos"])
+
+    mijn_orders = [o for o in orders if o.get("segment") == seg][:3]
+    orders_html = ""
+    if mijn_orders:
+        orders_html = f"""
+<!-- VOORBEELDORDERS (uit data/voorbeeldorders.json) -->
+<section class="dg-sectie" aria-labelledby="dg-order-kop">
+  <div class="dg-wrap">
+    <div class="dg-kop"><h2 id="dg-order-kop">Wat kost het <em>ongeveer?</em></h2><p>Drie echte orders van de afgelopen tijd.</p></div>
+    <div class="dg-orders">{"".join(voorbeeldkaart(o) for o in mijn_orders)}</div>
+    <p class="dg-orders-noot">Jouw prijs hangt af van aantal, techniek en product. Je krijgt binnen 1 werkdag een offerte.</p>
+  </div>
+</section>
+"""
+
+    beloftes = "".join(f'<div class="dg-belofte">{VINK}<h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in BELOFTES)
+
     cases = "".join(
         f'<article class="dg-case"><img src="{fotopad(f)}" alt="{e(t)}" loading="lazy" width="700" height="525">'
         f'<div><h3>{e(t)}</h3><p>{e(x)}</p></div></article>' for f, t, x in d["cases"])
     enkel = " enkel" if len(d["cases"]) == 1 else ""
+    mijn_quotes = [q for q in quotes if q.get("segment") == seg]
+    quotes_html = ""
+    if mijn_quotes:
+        quotes_html = '<div class="dg-quotes">' + "".join(
+            f'<blockquote class="dg-quote"><p>“{e(q["tekst"])}”</p><footer><strong>{e(q["naam"])}</strong>'
+            + (f', {e(q["functie"])}' if q.get("functie") else "")
+            + (f' · {e(q["organisatie"])}' if q.get("organisatie") else "")
+            + '</footer></blockquote>' for q in mijn_quotes) + '</div>'
+    projecten_html = ""
+    if cases or quotes_html:
+        projecten_html = f"""
+<!-- PROJECTEN EN QUOTES -->
+<section class="dg-sectie" aria-labelledby="dg-case-kop">
+  <div class="dg-wrap">
+    <div class="dg-kop"><h2 id="dg-case-kop">Zo zag het <em>eruit bij</em></h2></div>
+    <div class="dg-cases{enkel}">{cases}</div>{quotes_html}
+    <p class="dg-meer"><a href="/projecten">Meer projecten bekijken {PIJL}</a></p>
+  </div>
+</section>
+"""
 
     stappen = "".join(f'<li class="dg-stap"><h3>{e(t)}</h3><p>{e(x)}</p></li>' for t, x in WERKWIJZE)
     faq = "".join(f"<details><summary>{e(v)}</summary><p>{e(a)}</p></details>" for v, a in d["faq"])
@@ -274,16 +389,11 @@ def pagina(d, alle, stijl, kop, staart):
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": d["titel_kort"] if "titel_kort" in d else d["slug"].capitalize(),
-             "item": url},
+            {"@type": "ListItem", "position": 2, "name": d["menu"], "item": url},
         ]}, ensure_ascii=False)
-
-    chips = "".join(
-        f'<label class="dg-chip"><input type="checkbox" name="product" value="{e(n)}"><span>{e(n)}</span></label>'
-        for n in namen + ["Iets anders"])
-    sub_opties = "".join(f"<option>{e(s['titel'])}</option>" for s in d["sub"])
-    hoe = "".join(f"<option>{e(o)}</option>" for o in HOE_GEVONDEN)
     feiten = "".join(f"<li>{VINK}<span>{e(f)}</span></li>" for f in d["feiten"])
+    plaats = f' data-plaatshouder="{d["hero_plaatshouder"]}"' if d.get("hero_plaatshouder") else ""
+    extra = d.get("extra_blok", "")
 
     return f"""<!DOCTYPE html>
 <html lang="nl">
@@ -304,7 +414,6 @@ def pagina(d, alle, stijl, kop, staart):
   <meta property="og:image" content="{SITE}{FOTO}{hero_foto}">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:site_name" content="Hockeypolo">
-  <link rel="preload" as="image" href="{FOTO}{hero_foto}" fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-v22-latin-700.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin-regular.woff2" crossorigin />
   <script type="application/ld+json">{faq_ld}</script>
@@ -312,12 +421,12 @@ def pagina(d, alle, stijl, kop, staart):
   <style>{stijl}{CSS}  </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body data-segment="{d["segment"]}">
+<body data-segment="{seg}">
 
 {kop}
 
 <div class="page">
-<!-- AUTOMATISCH GEGENEREERD door scripts/genereer-doelgroeppaginas.py — pas de teksten aan in scripts/doelgroepteksten.py -->
+<!-- AUTOMATISCH GEGENEREERD door scripts/genereer-doelgroeppaginas.py — teksten in scripts/doelgroepteksten.py, orders en quotes in data/ -->
 
 <!-- 1. HERO -->
 <header class="dg-hero">
@@ -328,57 +437,55 @@ def pagina(d, alle, stijl, kop, staart):
       <h1>{d["h1"]}</h1>
       <p class="dg-hero-intro">{e(d["intro"])}</p>
       <div class="dg-hero-btns">
-        <a href="#offerte" class="btn btn-green">Vraag een offerte aan {PIJL}</a>
-        <a href="#producten" class="btn btn-outline-white">Bekijk producten</a>
+        <a href="#offerte" class="btn btn-green">Offerte aanvragen {PIJL}</a>
+        <a href="{e(wa)}" class="btn btn-outline-white btn-wa" target="_blank" rel="noopener">{WA_ICOON} WhatsApp Benjamin</a>
       </div>
       <ul class="dg-feiten">{feiten}</ul>
     </div>
-    <div class="dg-hero-foto"><img src="{FOTO}{hero_foto}" alt="{e(hero_alt)}" width="{hw}" height="{hh}" fetchpriority="high"></div>
+    <div class="dg-hero-foto"{plaats}><img src="{FOTO}{hero_foto}" alt="{e(hero_alt)}" width="{hw}" height="{hh}" fetchpriority="high"></div>
   </div>
 </header>
 
-<!-- 2. SUBDOELGROEPEN -->
-<section class="dg-sectie" aria-labelledby="dg-sub-kop" style="padding-bottom:0">
-  <div class="dg-wrap">
-    <div class="dg-kop"><h2 id="dg-sub-kop">{e(d["sub_kop"])}</h2></div>
-    <div class="dg-tegels">{tegels}</div>
-  </div>
+<!-- 2. LOGOBALK -->
+<section class="dg-logobalk" aria-label="Zij gingen je voor">
+  <div class="dg-wrap"><span class="dg-logobalk-label">Zij gingen je voor</span><div class="dg-logos">{logos}</div></div>
 </section>
-
+{orders_html}
 <!-- 3. PRODUCTEN -->
 <section class="dg-sectie" id="producten" aria-labelledby="dg-prod-kop">
   <div class="dg-wrap">
-    <div class="dg-kop"><h2 id="dg-prod-kop">Meest <em>gevraagd</em></h2><p>Alles met jullie logo, geborduurd of bedrukt. Klik voor kleuren en details.</p></div>
+    <div class="dg-kop"><h2 id="dg-prod-kop">Meest <em>gevraagd</em></h2><p>Alles met jullie logo, geborduurd of bedrukt. Klik voor kleuren, prijzen en details.</p></div>
     <div class="dg-producten">{"".join(kaarten)}</div>
-    <p class="dg-meer"><a href="/producten">Bekijk het hele assortiment {PIJL}</a></p>
+    <p class="dg-meer"><a href="/producten?doelgroep={seg}">Bekijk het hele assortiment {PIJL}</a></p>
   </div>
 </section>
 
-<!-- 4. LOGO'S EN CASES -->
-<section class="dg-sectie grijs" aria-labelledby="dg-case-kop">
+<!-- 4. TOEPASSINGEN -->
+<section class="dg-sectie grijs" id="toepassingen" aria-labelledby="dg-sub-kop">
   <div class="dg-wrap">
-    <div class="dg-kop"><h2 id="dg-case-kop">Zij gingen <em>je voor</em></h2></div>
-    <div class="dg-logos">{logos}</div>
-    <div class="dg-cases{enkel}">{cases}</div>
-    <p class="dg-meer"><a href="/projecten">Meer projecten bekijken {PIJL}</a></p>
+    <div class="dg-kop"><h2 id="dg-sub-kop">{e(d["sub_kop"])}</h2></div>
+    <div class="dg-toep">{"".join(toep)}</div>
   </div>
 </section>
-
-<!-- SUBDOELGROEPEN UITGEWERKT -->
-<section class="dg-sectie" aria-label="{e(d["sub_kop"])}">
-  <div class="dg-wrap">{"".join(subs)}</div>
+{extra}
+<!-- 5. PARTNERBELOFTES -->
+<section class="dg-sectie" aria-labelledby="dg-belofte-kop">
+  <div class="dg-wrap">
+    <div class="dg-kop"><h2 id="dg-belofte-kop">Een partner, <em>geen webshop</em></h2></div>
+    <div class="dg-beloftes">{beloftes}</div>
+  </div>
 </section>
-
-<!-- 5. WERKWIJZE -->
+{projecten_html}
+<!-- 6. WERKWIJZE -->
 <section class="dg-sectie grijs" aria-labelledby="dg-werk-kop">
   <div class="dg-wrap">
-    <div class="dg-kop"><h2 id="dg-werk-kop">Zo <em>werkt het</em></h2><p>Levertijd 2 tot 4 weken*. Minimale afname per product: zie de producten hierboven.</p></div>
+    <div class="dg-kop"><h2 id="dg-werk-kop">Zo <em>werkt het</em></h2></div>
     <ol class="dg-stappen">{stappen}</ol>
     <p class="dg-noot">* Na akkoord op de digitale proef. Afhankelijk van product, aantal en drukte; heb je een harde datum, zet die dan in je aanvraag.</p>
   </div>
 </section>
 
-<!-- 6. VEELGESTELDE VRAGEN -->
+<!-- 7. VEELGESTELDE VRAGEN -->
 <section class="dg-sectie" aria-labelledby="dg-faq-kop">
   <div class="dg-wrap">
     <div class="dg-kop"><h2 id="dg-faq-kop">Veelgestelde <em>vragen</em></h2></div>
@@ -387,21 +494,23 @@ def pagina(d, alle, stijl, kop, staart):
   </div>
 </section>
 
-<!-- 7. OFFERTEFORMULIER -->
+<!-- 8. SNELLE AANVRAAG -->
 <section class="dg-sectie dg-offerte" id="offerte" aria-labelledby="dg-off-kop">
   <div class="dg-wrap dg-offerte-grid">
     <div class="dg-offerte-info">
-      <div class="dg-kop"><span class="lbl">Vrijblijvend</span><h2 id="dg-off-kop" style="color:#fff">Vraag een <em>offerte</em> aan</h2><p>Vertel kort wat je zoekt. Je hoort binnen één werkdag van ons.</p></div>
+      <div class="dg-kop"><span class="lbl">Vrijblijvend</span><h2 id="dg-off-kop" style="color:#fff">Vraag een <em>offerte</em> aan</h2><p>Vertel kort wat je zoekt. Je krijgt binnen 1 werkdag een voorstel met prijs en levertijd.</p></div>
+      <div class="dg-benjamin"><div class="dg-benjamin-foto" data-plaatshouder="foto-benjamin" aria-hidden="true">B</div><div><strong>Benjamin</strong><span>Je vaste aanspreekpunt bij Hockeypolo</span></div></div>
       <ul>
         <li>{VINK}<span>Gratis ontwerp en digitale proef</span></li>
         <li>{VINK}<span>Heldere offerte, geen verplichtingen</span></li>
         <li>{VINK}<span>Sinds 2005, 500+ projecten</span></li>
       </ul>
-      <p class="dg-contact">Liever direct contact? Mail <a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a> of bel <a href="tel:+31614200114">+31 6 14200114</a>.</p>
+      <a href="{e(wa)}" class="btn btn-outline-white btn-wa" target="_blank" rel="noopener">{WA_ICOON} Liever appen? WhatsApp Benjamin</a>
+      <p class="dg-contact">Of bel <a href="tel:+31614200114">+31 6 14200114</a> of mail <a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a>.</p>
     </div>
 
     <div class="dg-form dg-form-snel">
-      <div class="hp-aanvraag" data-segment="{d["segment"]}" data-formulier="Doelgroeppagina"></div>
+      <div class="hp-aanvraag" data-segment="{seg}" data-formulier="Doelgroeppagina"></div>
     </div>
   </div>
 </section>
@@ -410,7 +519,7 @@ def pagina(d, alle, stijl, kop, staart):
 {staart}
 <script src="/snelle-aanvraag.js" defer></script>
 <script>
-// Klik op een subdoelgroep-tegel: zet die alvast in "Wat en hoeveel"
+// Klik op een toepassing: zet die alvast in "Wat en hoeveel"
 document.addEventListener('click', function (e) {{
   var a = e.target.closest && e.target.closest('[data-sub]');
   var wat = document.querySelector('.hp-aanvraag textarea[name="wat"]');
@@ -425,9 +534,10 @@ document.addEventListener('click', function (e) {{
 def main():
     alle = producten()
     stijl, kop, staart = onderdelen()
+    orders, quotes = lees_json(ORDERS), lees_json(QUOTES)
     for d in DOELGROEPEN:
         uit = WORTEL / f"{d['slug']}.html"
-        uit.write_text(pagina(d, alle, stijl, kop, staart), encoding="utf-8")
+        uit.write_text(pagina(d, alle, stijl, kop, staart, orders, quotes), encoding="utf-8")
         print(f"{uit.name} geschreven")
 
 
