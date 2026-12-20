@@ -3981,6 +3981,14 @@
     .home-offerte-form { background: #fff; color: #0a0a0a; border-radius: 18px; padding: 32px; }
     @media (max-width: 1024px) { .home-offerte-grid { grid-template-columns: 1fr; gap: 28px; } }
     @media (max-width: 640px) { .home-offerte-form { padding: 22px 18px; } #page-home .hero-h1.hero-h1-partner { font-size: 36px; } #page-home .hero-h1-partner .hero-h1-rest { color: #8ef0b6; text-shadow: 0 1px 12px rgba(0,0,0,.5); } }
+  
+    /* ═══ BLOG: vervolglinks (stap 7) ═══ */
+    .blog-verder { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 22px; text-align: left; }
+    .blog-verder a { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--gray-200, #e5e5e5); border-radius: 12px; background: #fff; color: var(--black, #0a0a0a); font-family: var(--font-h); font-weight: 600; font-size: 15px; text-decoration: none; transition: border-color .2s; position: relative; padding-right: 40px; }
+    .blog-verder a:hover { border-color: var(--green); }
+    .blog-verder small { font-family: var(--font-b, Inter); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+    .blog-verder svg { position: absolute; right: 16px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); color: var(--green); }
+    @media (max-width: 640px) { .blog-verder { grid-template-columns: 1fr; } }
     /* ═══ MENU-FOOTER (scripts/zet-menu-footer.py) ═══ */
     .nav-wa { display:inline-flex !important; align-items:center; justify-content:center; width:38px; height:38px; padding:0 !important; border-radius:50%; color:#0a0a0a !important; border:1.5px solid #e2e2e2; transition:background .2s, color .2s, border-color .2s; }
     .nav-wa:hover { background:#25D366; border-color:#25D366; color:#fff !important; }
@@ -5120,7 +5128,7 @@
       <h2>Staat jouw product er <em>niet bij?</em></h2>
       <p>Ons assortiment is veel groter. Neem contact op en wij kijken wat we voor je kunnen betekenen.</p>
       <div class="cta-btns">
-        <a href="/aanvraag" class="btn btn-green">Start project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        <a href="/aanvraag" class="btn btn-green">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
         <a href="/contact" class="btn btn-outline-white">Contact</a>
       </div>
     </div>
@@ -5278,7 +5286,7 @@
       <h2>Laat ons jouw <em>merchandise</em> maken</h2>
       <p>Stuur ons jouw idee en wij zorgen voor een strak eindresultaat.</p>
       <div class="cta-btns">
-        <a href="/aanvraag" class="btn btn-green">Start project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        <a href="/aanvraag" class="btn btn-green">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
         <a href="/contact" class="btn btn-outline-white">Contact</a>
       </div>
     </div>
@@ -5430,8 +5438,8 @@
       <h2>Start jouw <em>project</em><br>vandaag nog</h2>
       <p>Vertel ons wat je nodig hebt. Wij nemen contact op en zorgen dat jouw merchandise er perfect uitziet, van ontwerp tot levering.</p>
       <div class="cta-btns">
-        <a href="/aanvraag" class="btn btn-green">Start project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
-        <button class="btn btn-outline-white" onclick="showPage('producten')">Bekijk producten</button>
+        <a href="/aanvraag" class="btn btn-green">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        <a class="btn btn-outline-white" href="/producten">Bekijk producten</a>
       </div>
     </div>
   </div>
@@ -5512,10 +5520,13 @@
         <p>Onze tip: begin minimaal vier tot zes weken voor je deadline met de aanvraag. Dan heb je ruimte voor overleg, proeven en eventuele aanpassingen. Mocht je toch last-minuten merchandise nodig hebben? Ook dan kunnen we het voor je regelen, maar bedenk wel dat hier mogelijk extra kosten aan verbonden zijn.</p>
       </div>
             <div class="blog-article-cta-box">
-        <span class="lbl">Benieuwd wat wij voor jou kunnen doen?</span>
-        <h3>Wil je weten wat wij voor <em>jouw team</em> kunnen betekenen?</h3>
-        <p>Neem contact op en we denken gratis met je mee, van concept tot levering.</p>
-        <button class="btn btn-green" onclick="showPage('contact')">Neem contact op <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
+        <span class="lbl">Verder met je eigen merch?</span>
+        <h3>Bekijk wat we <em>voor jou</em> maken</h3>
+        <div class="blog-verder">
+          <a href="/studenten"><small>Voor studenten</small>Merch voor je dispuut, lustrum of skireis <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+          <a href="/producten/hoodies"><small>Product</small>Hoodies met eigen logo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        </div>
+        <a class="btn btn-green" href="/aanvraag?doelgroep=studenten">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
       </div>
     </div>
   </div>
@@ -5526,8 +5537,8 @@
       <h2>Start jouw <em>project</em><br>vandaag nog</h2>
       <p>Vertel ons wat je nodig hebt. Wij nemen contact op en zorgen dat jouw merchandise er perfect uitziet, van ontwerp tot levering.</p>
       <div class="cta-btns">
-        <a href="/aanvraag" class="btn btn-green">Start project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
-        <button class="btn btn-outline-white" onclick="showPage('producten')">Bekijk producten</button>
+        <a href="/aanvraag" class="btn btn-green">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        <a class="btn btn-outline-white" href="/producten">Bekijk producten</a>
       </div>
     </div>
   </div>
@@ -5603,10 +5614,13 @@
         <p>Twijfel je? Stuur ons je logo en we adviseren je gratis over de beste techniek voor jouw product.</p>
       </div>
             <div class="blog-article-cta-box">
-        <span class="lbl">Benieuwd wat wij voor jou kunnen doen?</span>
-        <h3>Wil je weten wat wij voor <em>jouw team</em> kunnen betekenen?</h3>
-        <p>Neem contact op en we denken gratis met je mee, van concept tot levering.</p>
-        <button class="btn btn-green" onclick="showPage('contact')">Neem contact op <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
+        <span class="lbl">Verder met je eigen merch?</span>
+        <h3>Bekijk wat we <em>voor jou</em> maken</h3>
+        <div class="blog-verder">
+          <a href="/bedrijven"><small>Voor bedrijven</small>Bedrijfskleding en merch met jullie logo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+          <a href="/producten/hoodies"><small>Product</small>Hoodies bedrukken of borduren <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        </div>
+        <a class="btn btn-green" href="/aanvraag?doelgroep=bedrijven">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
       </div>
     </div>
   </div>
@@ -5617,8 +5631,8 @@
       <h2>Start jouw <em>project</em><br>vandaag nog</h2>
       <p>Vertel ons wat je nodig hebt. Wij nemen contact op en zorgen dat jouw merchandise er perfect uitziet, van ontwerp tot levering.</p>
       <div class="cta-btns">
-        <a href="/aanvraag" class="btn btn-green">Start project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
-        <button class="btn btn-outline-white" onclick="showPage('producten')">Bekijk producten</button>
+        <a href="/aanvraag" class="btn btn-green">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        <a class="btn btn-outline-white" href="/producten">Bekijk producten</a>
       </div>
     </div>
   </div>
@@ -5686,10 +5700,13 @@
 
       </div>
             <div class="blog-article-cta-box">
-        <span class="lbl">Benieuwd wat wij voor jou kunnen doen?</span>
-        <h3>Wil je weten wat wij voor <em>jouw team</em> kunnen betekenen?</h3>
-        <p>Neem contact op en we denken gratis met je mee, van concept tot levering.</p>
-        <button class="btn btn-green" onclick="showPage('contact')">Neem contact op <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
+        <span class="lbl">Verder met je eigen merch?</span>
+        <h3>Bekijk wat we <em>voor jou</em> maken</h3>
+        <div class="blog-verder">
+          <a href="/evenementen"><small>Voor evenementen</small>Herkenbaar op elk evenement <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+          <a href="/producten/quarter-zip-sweaters"><small>Product</small>Quarter-zips met eigen logo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        </div>
+        <a class="btn btn-green" href="/aanvraag?doelgroep=evenementen">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
       </div>
     </div>
   </div>
@@ -5700,8 +5717,8 @@
       <h2>Start jouw <em>project</em><br>vandaag nog</h2>
       <p>Vertel ons wat je nodig hebt. Wij nemen contact op en zorgen dat jouw merchandise er perfect uitziet, van ontwerp tot levering.</p>
       <div class="cta-btns">
-        <a href="/aanvraag" class="btn btn-green">Start project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
-        <button class="btn btn-outline-white" onclick="showPage('producten')">Bekijk producten</button>
+        <a href="/aanvraag" class="btn btn-green">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        <a class="btn btn-outline-white" href="/producten">Bekijk producten</a>
       </div>
     </div>
   </div>
@@ -5769,10 +5786,13 @@
         <p>Wil je weten welke duurzame opties er voor jouw club of bedrijf zijn? Neem contact op, we laten je graag zien wat er mogelijk is.</p>
       </div>
             <div class="blog-article-cta-box">
-        <span class="lbl">Benieuwd wat wij voor jou kunnen doen?</span>
-        <h3>Wil je weten wat wij voor <em>jouw team</em> kunnen betekenen?</h3>
-        <p>Neem contact op en we denken gratis met je mee, van concept tot levering.</p>
-        <button class="btn btn-green" onclick="showPage('contact')">Neem contact op <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
+        <span class="lbl">Verder met je eigen merch?</span>
+        <h3>Bekijk wat we <em>voor jou</em> maken</h3>
+        <div class="blog-verder">
+          <a href="/bedrijven"><small>Voor bedrijven</small>Bedrijfskleding en merch met jullie logo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+          <a href="/producten/t-shirts"><small>Product</small>T-shirts bedrukken met eigen logo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        </div>
+        <a class="btn btn-green" href="/aanvraag?doelgroep=bedrijven">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
       </div>
     </div>
   </div>
@@ -5783,8 +5803,8 @@
       <h2>Start jouw <em>project</em><br>vandaag nog</h2>
       <p>Vertel ons wat je nodig hebt. Wij nemen contact op en zorgen dat jouw merchandise er perfect uitziet, van ontwerp tot levering.</p>
       <div class="cta-btns">
-        <a href="/aanvraag" class="btn btn-green">Start project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
-        <button class="btn btn-outline-white" onclick="showPage('producten')">Bekijk producten</button>
+        <a href="/aanvraag" class="btn btn-green">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        <a class="btn btn-outline-white" href="/producten">Bekijk producten</a>
       </div>
     </div>
   </div>
@@ -5903,10 +5923,13 @@
       </div>
 
       <div class="blog-article-cta-box">
-        <span class="lbl">Klaar om je lustrum onvergetelijk te maken?</span>
-        <h3>Vraag een <em>vrijblijvende offerte</em> aan</h3>
-        <p>Vertel ons wat je nodig hebt. Wij denken graag met je mee, van idee tot levering.</p>
-        <button class="btn btn-green" onclick="showPage('contact')">Neem contact op <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
+        <span class="lbl">Verder met je eigen merch?</span>
+        <h3>Bekijk wat we <em>voor jou</em> maken</h3>
+        <div class="blog-verder">
+          <a href="/studenten"><small>Voor studenten</small>Merch voor je dispuut, lustrum of skireis <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+          <a href="/producten/vlaggen"><small>Product</small>Lustrumvlaggen met eigen ontwerp <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        </div>
+        <a class="btn btn-green" href="/aanvraag?doelgroep=studenten">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
       </div>
     </div>
   </div>
@@ -5917,7 +5940,7 @@
       <h2>Start jouw <em>project</em><br>vandaag nog</h2>
       <p>Vertel ons wat je nodig hebt. Wij nemen contact op en zorgen dat jouw merchandise er perfect uitziet, van ontwerp tot levering.</p>
       <div class="cta-btns">
-        <a href="/aanvraag" class="btn btn-green">Start project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        <a href="/aanvraag" class="btn btn-green">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
         <a href="/contact" class="btn btn-outline" style="color:white; border-color:rgba(255,255,255,.3)">Neem contact op</a>
       </div>
       <div class="cta-trust">
@@ -6022,10 +6045,13 @@
       </div>
 
       <div class="blog-article-cta-box">
-        <span class="lbl">Klaar om je merk zichtbaar te maken?</span>
-        <h3>Vraag een <em>vrijblijvende offerte</em> aan</h3>
-        <p>Vertel ons wat je nodig hebt — wij denken mee, van concept tot levering.</p>
-        <button class="btn btn-green" onclick="showPage('contact')">Neem contact op <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
+        <span class="lbl">Verder met je eigen merch?</span>
+        <h3>Bekijk wat we <em>voor jou</em> maken</h3>
+        <div class="blog-verder">
+          <a href="/bedrijven"><small>Voor bedrijven</small>Bedrijfskleding en merch met jullie logo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+          <a href="/producten/polos"><small>Product</small>Polo's met eigen logo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        </div>
+        <a class="btn btn-green" href="/aanvraag?doelgroep=bedrijven">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
       </div>
     </div>
   </div>
@@ -6036,8 +6062,8 @@
       <h2>Start jouw <em>project</em><br>vandaag nog</h2>
       <p>Vertel ons wat je nodig hebt. Wij nemen contact op en zorgen dat jouw merchandise er perfect uitziet, van ontwerp tot levering.</p>
       <div class="cta-btns">
-        <a href="/aanvraag" class="btn btn-green">Start project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
-        <button class="btn btn-outline-white" onclick="showPage('producten')">Bekijk producten</button>
+        <a href="/aanvraag" class="btn btn-green">Offerte aanvragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+        <a class="btn btn-outline-white" href="/producten">Bekijk producten</a>
       </div>
     </div>
   </div>

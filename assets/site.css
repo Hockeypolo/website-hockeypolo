@@ -3825,6 +3825,14 @@
     .home-offerte-form { background: #fff; color: #0a0a0a; border-radius: 18px; padding: 32px; }
     @media (max-width: 1024px) { .home-offerte-grid { grid-template-columns: 1fr; gap: 28px; } }
     @media (max-width: 640px) { .home-offerte-form { padding: 22px 18px; } #page-home .hero-h1.hero-h1-partner { font-size: 36px; } #page-home .hero-h1-partner .hero-h1-rest { color: #8ef0b6; text-shadow: 0 1px 12px rgba(0,0,0,.5); } }
+  
+    /* ═══ BLOG: vervolglinks (stap 7) ═══ */
+    .blog-verder { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 22px; text-align: left; }
+    .blog-verder a { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--gray-200, #e5e5e5); border-radius: 12px; background: #fff; color: var(--black, #0a0a0a); font-family: var(--font-h); font-weight: 600; font-size: 15px; text-decoration: none; transition: border-color .2s; position: relative; padding-right: 40px; }
+    .blog-verder a:hover { border-color: var(--green); }
+    .blog-verder small { font-family: var(--font-b, Inter); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+    .blog-verder svg { position: absolute; right: 16px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); color: var(--green); }
+    @media (max-width: 640px) { .blog-verder { grid-template-columns: 1fr; } }
     /* ═══ MENU-FOOTER (scripts/zet-menu-footer.py) ═══ */
     .nav-wa { display:inline-flex !important; align-items:center; justify-content:center; width:38px; height:38px; padding:0 !important; border-radius:50%; color:#0a0a0a !important; border:1.5px solid #e2e2e2; transition:background .2s, color .2s, border-color .2s; }
     .nav-wa:hover { background:#25D366; border-color:#25D366; color:#fff !important; }
