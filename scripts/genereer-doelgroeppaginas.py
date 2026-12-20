@@ -282,7 +282,7 @@ CSS = """
     .dg-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 28px; }
     .dg-quote { margin: 0; background: var(--gray-50); border-radius: 14px; padding: 22px; }
     .dg-quote p { font-size: 15.5px; line-height: 1.65; }
-    .dg-quote footer { margin-top: 12px; font-size: 13.5px; color: var(--gray-600); }
+    .dg-quote .dg-quote-naam { margin-top: 12px; font-size: 13.5px; color: #555; }
     .dg-quote strong { color: var(--black); }
     .dg-benjamin { display: flex; align-items: center; gap: 14px; margin: 4px 0 24px; }
     .dg-benjamin-foto { width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; background: var(--green); color: #fff; display: grid; place-items: center; font-family: var(--font-head); font-size: 26px; font-weight: 700; overflow: hidden; }
@@ -399,10 +399,10 @@ def pagina(d, alle, stijl, kop, staart, orders, quotes):
     quotes_html = ""
     if mijn_quotes:
         quotes_html = '<div class="dg-quotes">' + "".join(
-            f'<blockquote class="dg-quote"><p>“{e(q["tekst"])}”</p><footer><strong>{e(q["naam"])}</strong>'
+            f'<blockquote class="dg-quote"><p>“{e(q["tekst"])}”</p><p class="dg-quote-naam"><strong>{e(q["naam"])}</strong>'
             + (f', {e(q["functie"])}' if q.get("functie") else "")
             + (f' · {e(q["organisatie"])}' if q.get("organisatie") else "")
-            + '</footer></blockquote>' for q in mijn_quotes) + '</div>'
+            + '</p></blockquote>' for q in mijn_quotes) + '</div>'
     projecten_html = ""
     if cases or quotes_html:
         projecten_html = f"""

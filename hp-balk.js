@@ -23,7 +23,7 @@
       '.hp-balk.weg{transform:translateY(115%)}' +
       '.hp-balk a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:8px;' +
         'font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;text-decoration:none}' +
-      '.hp-balk .hp-balk-offerte{background:#00A652;color:#fff}' +
+      '.hp-balk .hp-balk-offerte{background:#008443;color:#fff}' +
       '.hp-balk .hp-balk-wa{background:#fff;color:#0a0a0a;border:1.5px solid #0a0a0a}' +
       '.hp-balk svg{width:17px;height:17px}' +
       'body.hp-balk-aan{padding-bottom:72px}' +

@@ -51,7 +51,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=47c1d14921">
+  <link rel="stylesheet" href="/assets/site.css?v=19ef934cff">
   <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
@@ -469,7 +469,7 @@
       card.onclick = () => staggerMove(pos);
       const starSvg = '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
       card.innerHTML = `
-        <div class="stagger-quote">&ldquo;</div>
+        <div class="stagger-quote" aria-hidden="true"></div>
         <div class="stagger-stars">${starSvg.repeat(5)}</div>
         <p class="stagger-text">${d.text}</p>
         <div class="stagger-footer">

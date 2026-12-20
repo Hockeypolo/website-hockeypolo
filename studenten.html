@@ -344,6 +344,52 @@
       .footer-grid.footer-grid-5 { grid-template-columns:1fr 1fr; gap:28px; }
       .footer-col h3 { margin-bottom:6px; }
     }
+    /* ═══ CONTRAST (WCAG AA): donkerder groen voor knoppen en kleine groene tekst ═══ */
+    :root { --green-knop: #008443; --green-knop-hover: #006f38; --gray-400: #707070 !important; }
+    .btn-green, .nav-cta, .mobile-menu-cta, #page-home .hero-btns .btn-black, .designer-btn.primary,
+    .home-benjamin-foto, .footer-col .footer-benjamin-foto, .dg-benjamin-foto, .pd-benjamin-foto,
+    .stagger-card.center, .stagger-card.center .stagger-avatar, .newsletter-form button[type="submit"], .newsletter-form button:not([type]) {
+      background-color: var(--green-knop) !important; border-color: var(--green-knop) !important; }
+    .btn-green:hover, .nav-cta:hover, .mobile-menu-cta:hover, #page-home .hero-btns .btn-black:hover { background-color: var(--green-knop-hover) !important; border-color: var(--green-knop-hover) !important; }
+    .dg-maten li::before, .dg-stap::before, .bedankt-stappen li::before { background: var(--green-knop) !important; }
+    .stagger-avatar { background: var(--green-knop); color: #fff; }
+    .stagger-card.center .stagger-label { background: #fff; color: #006b35; }
+    .stagger-card.center .stagger-author-org { color: rgba(255,255,255,.88); }
+    .stagger-author-org { color: #6e6e6e; }
+    .logo-band-label, .logo-band-label small { color: #666 !important; opacity: 1 !important; }
+    footer .footer-desc, footer .footer-col a, footer .footer-col span { color: rgba(255,255,255,.66); }
+    footer .footer-benjamin > span:last-child { color: rgba(255,255,255,.75); }
+    footer .footer-bottom, footer .footer-bottom span, footer .footer-bottom a, footer .hp-cookie-link { color: rgba(255,255,255,.62) !important; }
+    /* kleine groene tekst op lichte achtergrond */
+    .values .section-label, .process .section-label, .reviews .section-label, .blog-teaser-section .section-label,
+    .reviews-head .section-label, .dg-toep-link, .dg-meer a, .blog-verder small, .mobile-menu-doelgroep { color: var(--green-knop) !important; }
+    .stagger-quote::before { content: "\201C"; }
+    .stagger-card.center .stagger-text { color: #fff !important; }
+    .stagger-label { color: #006b35; }
+    .stagger-author-org { color: #555 !important; }
+    .stagger-card.center .stagger-author-org { color: rgba(255,255,255,.9) !important; }
+    .trust-pill:not(.trust-pill-neutral) { color: #00703a !important; }
+    .stat-lbl, .value-nr, .blog-card-date { color: #6b6b6b !important; }
+    .product-card-btn { background-color: var(--green-knop) !important; border-color: var(--green-knop) !important; color: #fff !important; }
+    .step-num, .blog-card-link { color: var(--green-knop) !important; }
+    .stagger-card.center, .stagger-avatar, .stagger-card.center .stagger-avatar { background-color: #007a3d !important; border-color: #007a3d !important; }
+    .stagger-card.center .stagger-author-org { color: #fff !important; }
+    .stagger-label { color: #005a2c !important; }
+    .dg-faq-meer a, .product-delivery a, .pd-kaart-label, .product-card-minafname { color: #00703a !important; }
+    .kleur-aantal { color: #6b6b6b !important; }
+    .breadcrumb i { color: rgba(255,255,255,.6) !important; }
+    .stagger-avatar { background-color: #006b35 !important; }
+    .dg-sub-link, .section-label { color: var(--green-knop); }
+    .blog-article-date-line { color: #6b6b6b !important; }
+    .blog-article-cat.tag-tips { color: #1d4ed8 !important; }
+    .dg-sub-link, .team-card-role, .faq-cat-link.active, .contact-optie-tijd, .contact-optie-actie, .file-upload span, .faq-content a, .faq-answer a { color: #00703a !important; }
+    .about-intro .lbl, .team-section .lbl, .about-team .lbl { color: var(--green-knop) !important; }
+    .file-upload-area span, .file-upload span { color: #00703a !important; }
+    .home-offerte .section-label, .cta-section .section-label, .cta-inner .section-label, .cta-inner .lbl, .collectie .section-label, .impressies-donker .section-label { color: #3ddc84 !important; }
+    .stat-item-lbl { color: rgba(255,255,255,.7) !important; }
+    .tl-dot, .pc-staal-meer, .pc-stalen span, .product-card-kleuren span { color: #6b6b6b !important; }
+    .btn-meer-info { color: #00703a !important; }
+    /* einde CONTRAST */
     /* einde MENU-FOOTER */
   
     /* ═══ DOELGROEPPAGINA ═════════════════════════════════════════ */
@@ -513,7 +559,7 @@
     .dg-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 28px; }
     .dg-quote { margin: 0; background: var(--gray-50); border-radius: 14px; padding: 22px; }
     .dg-quote p { font-size: 15.5px; line-height: 1.65; }
-    .dg-quote footer { margin-top: 12px; font-size: 13.5px; color: var(--gray-600); }
+    .dg-quote .dg-quote-naam { margin-top: 12px; font-size: 13.5px; color: #555; }
     .dg-quote strong { color: var(--black); }
     .dg-benjamin { display: flex; align-items: center; gap: 14px; margin: 4px 0 24px; }
     .dg-benjamin-foto { width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; background: var(--green); color: #fff; display: grid; place-items: center; font-family: var(--font-head); font-size: 26px; font-weight: 700; overflow: hidden; }
@@ -691,7 +737,7 @@
 <section class="dg-sectie" aria-labelledby="dg-case-kop">
   <div class="dg-wrap">
     <div class="dg-kop"><h2 id="dg-case-kop">Zo zag het <em>eruit bij</em></h2></div>
-    <div class="dg-cases"><article class="dg-case"><img src="/fotomateriaal/doelgroepen/case-botlek.webp" alt="Dispuut Botlek" loading="lazy" width="700" height="525"><div><h3>Dispuut Botlek</h3><p>Rode dispuutsblouses met geborduurd opschrift in lichtblauw op de rug.</p></div></article><article class="dg-case"><img src="/fotomateriaal/doelgroepen/case-apache.webp" alt="Dispuut Apache" loading="lazy" width="700" height="525"><div><h3>Dispuut Apache</h3><p>Lustrumvlaggen in de huiskleuren, het hele lustrumjaar zichtbaar.</p></div></article><article class="dg-case"><img src="/fotomateriaal/doelgroepen/case-apollo.webp" alt="S.C.D. Apollo" loading="lazy" width="700" height="525"><div><h3>S.C.D. Apollo</h3><p>Grijze lustrumsweaters met bordeauxrode, geborduurde mascotte.</p></div></article><article class="dg-case"><img src="/fotomateriaal/doelgroepen/case-fraters.webp" alt="Fraters en Keizersnee" loading="lazy" width="700" height="525"><div><h3>Fraters en Keizersnee</h3><p>Sportshirts in dispuutskleuren voor de KWF Bruggenloop 2026.</p></div></article></div><div class="dg-quotes"><blockquote class="dg-quote"><p>“Hockeypolo leverde onze sportshirts en hoodies binnen twee weken, precies op tijd voor de KWF Bruggenloop. Aanrader voor elk dispuut.”</p><footer><strong>Dispuut Keizersnee</strong> · R.S.C./R.V.S.V.</footer></blockquote><blockquote class="dg-quote"><p>“Onze lustrumvlag is prachtig geworden. Hockeypolo denkt echt mee en levert altijd op tijd. Geen omwegen, gewoon goed werk.”</p><footer><strong>Dispuut Botlek</strong> · R.S.C./R.V.S.V.</footer></blockquote><blockquote class="dg-quote"><p>“Ter ere van ons lustrum wilden we een sweater die écht bijzonder was. Het resultaat wordt nu nog dagelijks gedragen door leden. Dat zegt genoeg.”</p><footer><strong>M.V. Beerkens</strong> · S.C.D. Apollo</footer></blockquote></div>
+    <div class="dg-cases"><article class="dg-case"><img src="/fotomateriaal/doelgroepen/case-botlek.webp" alt="Dispuut Botlek" loading="lazy" width="700" height="525"><div><h3>Dispuut Botlek</h3><p>Rode dispuutsblouses met geborduurd opschrift in lichtblauw op de rug.</p></div></article><article class="dg-case"><img src="/fotomateriaal/doelgroepen/case-apache.webp" alt="Dispuut Apache" loading="lazy" width="700" height="525"><div><h3>Dispuut Apache</h3><p>Lustrumvlaggen in de huiskleuren, het hele lustrumjaar zichtbaar.</p></div></article><article class="dg-case"><img src="/fotomateriaal/doelgroepen/case-apollo.webp" alt="S.C.D. Apollo" loading="lazy" width="700" height="525"><div><h3>S.C.D. Apollo</h3><p>Grijze lustrumsweaters met bordeauxrode, geborduurde mascotte.</p></div></article><article class="dg-case"><img src="/fotomateriaal/doelgroepen/case-fraters.webp" alt="Fraters en Keizersnee" loading="lazy" width="700" height="525"><div><h3>Fraters en Keizersnee</h3><p>Sportshirts in dispuutskleuren voor de KWF Bruggenloop 2026.</p></div></article></div><div class="dg-quotes"><blockquote class="dg-quote"><p>“Hockeypolo leverde onze sportshirts en hoodies binnen twee weken, precies op tijd voor de KWF Bruggenloop. Aanrader voor elk dispuut.”</p><p class="dg-quote-naam"><strong>Dispuut Keizersnee</strong> · R.S.C./R.V.S.V.</p></blockquote><blockquote class="dg-quote"><p>“Onze lustrumvlag is prachtig geworden. Hockeypolo denkt echt mee en levert altijd op tijd. Geen omwegen, gewoon goed werk.”</p><p class="dg-quote-naam"><strong>Dispuut Botlek</strong> · R.S.C./R.V.S.V.</p></blockquote><blockquote class="dg-quote"><p>“Ter ere van ons lustrum wilden we een sweater die écht bijzonder was. Het resultaat wordt nu nog dagelijks gedragen door leden. Dat zegt genoeg.”</p><p class="dg-quote-naam"><strong>M.V. Beerkens</strong> · S.C.D. Apollo</p></blockquote></div>
     <p class="dg-meer"><a href="/projecten">Meer projecten bekijken <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a></p>
   </div>
 </section>

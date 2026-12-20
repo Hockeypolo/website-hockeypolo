@@ -282,13 +282,13 @@
     '.hp-cookie.zichtbaar{opacity:1;transform:none}' +
     '.hp-cookie h2{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}' +
     '.hp-cookie p{font-size:14px;line-height:1.55;color:#555;margin:0 0 16px}' +
-    '.hp-cookie p a{color:#00A652;text-decoration:underline;text-underline-offset:2px}' +
+    '.hp-cookie p a{color:#008443;text-decoration:underline;text-underline-offset:2px}' +
     '.hp-cookie-knoppen{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     '.hp-cookie button{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;' +
       'padding:13px 16px;border-radius:8px;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}' +
     '.hp-cookie .hp-weiger{background:#fff;color:#0a0a0a;border:1.5px solid #0a0a0a}' +
     '.hp-cookie .hp-weiger:hover{background:#0a0a0a;color:#fff}' +
-    '.hp-cookie .hp-accepteer{background:#00A652;color:#fff;border:1.5px solid #00A652}' +
+    '.hp-cookie .hp-accepteer{background:#008443;color:#fff;border:1.5px solid #008443}' +
     '.hp-cookie .hp-accepteer:hover{background:#008c45;border-color:#008c45}' +
     '.hp-cookie button:focus-visible{outline:2px solid #00A652;outline-offset:2px}' +
     '.hp-cookie-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}' +

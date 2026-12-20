@@ -3966,8 +3966,12 @@
 
   
     /* ═══ HOMEPAGE (stap 5) ═══ */
-    .hero-h1.hero-h1-partner { font-size: clamp(40px, 4.4vw, 66px); line-height: 1.04; }
-    .hero-h1-partner .hero-h1-rest { display: block; margin-top: 14px; font-size: .52em; line-height: 1.2; letter-spacing: -.02em; color: var(--green); }
+    #page-home .hero-left { container-type: inline-size; }
+    /* "merchandisepartner." altijd heel op één regel: lettergrootte schaalt mee met de kolombreedte */
+    .hero-h1.hero-h1-partner { font-size: min(66px, 10.2cqi); line-height: 1.04; margin-bottom: 20px; }
+    .hero-h1-partner .hero-h1-woord { white-space: nowrap; }
+    .hero-h1-partner .hero-h1-rest { font-size: min(34px, 5.4cqi); }
+    .hero-h1-partner .hero-h1-rest { display: block; margin-top: 14px; line-height: 1.2; letter-spacing: -.02em; color: var(--green); }
     .logo-band-label small { display: block; margin-top: 4px; font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: none; opacity: .7; }
     .stagger-label { display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 99px; background: rgba(0,166,82,.1); color: #007a3d; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
     .home-offerte { text-align: left; }
@@ -3980,7 +3984,7 @@
     .home-benjamin-foto { width: 60px; height: 60px; border-radius: 50%; flex-shrink: 0; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 24px; overflow: hidden; }
     .home-offerte-form { background: #fff; color: #0a0a0a; border-radius: 18px; padding: 32px; }
     @media (max-width: 1024px) { .home-offerte-grid { grid-template-columns: 1fr; gap: 28px; } }
-    @media (max-width: 640px) { .home-offerte-form { padding: 22px 18px; } #page-home .hero-h1.hero-h1-partner { font-size: 36px; } #page-home .hero-h1-partner .hero-h1-rest { color: #8ef0b6; text-shadow: 0 1px 12px rgba(0,0,0,.5); } }
+    @media (max-width: 640px) { .home-offerte-form { padding: 22px 18px; } #page-home .hero-h1.hero-h1-partner { font-size: min(42px, 10.4cqi); } #page-home .hero-h1-partner .hero-h1-rest { color: #8ef0b6; text-shadow: 0 1px 12px rgba(0,0,0,.5); } }
   
     /* ═══ BLOG: vervolglinks (stap 7) ═══ */
     .blog-verder { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 22px; text-align: left; }
@@ -3989,6 +3993,41 @@
     .blog-verder small { font-family: var(--font-b, Inter); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
     .blog-verder svg { position: absolute; right: 16px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); color: var(--green); }
     @media (max-width: 640px) { .blog-verder { grid-template-columns: 1fr; } }
+  
+    /* ═══ HOMEPAGE: partnerbeloftes + projecten donker (stap 5, ronde 2) ═══ */
+    .values.values-partner { display: block; }
+    .values-partner .values-left { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; max-width: none; margin-bottom: 48px; }
+    .values-partner .values-left .section-label { grid-column: 1 / -1; margin-bottom: 0; }
+    .values-partner .values-left h2 { margin: 0; }
+    .values-partner .values-left p { margin: 0 0 20px; max-width: 540px; }
+    .values-partner .values-left .btn { grid-column: 2; margin-top: -4px; }
+    .values-partner .values-left > p, .values-partner .values-left > .btn { grid-column: 2; }
+    .values-partner .values-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .values-partner .value-card { text-align: left; align-items: flex-start; padding: 28px 24px 30px; position: relative; display: flex; flex-direction: column; }
+    .values-partner .value-card .value-icon { margin: 0 0 22px; }
+    .values-partner .value-card .value-title { text-align: left; margin-bottom: 8px; }
+    .values-partner .value-card .value-text { text-align: left; }
+    .values-partner .value-nr { position: absolute; top: 26px; right: 24px; font-family: var(--font-head); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--gray-400, #aaa); }
+    @media (max-width: 1024px) {
+      .values-partner .values-left { grid-template-columns: 1fr; }
+      .values-partner .values-left > p, .values-partner .values-left > .btn { grid-column: 1; }
+      .values-partner .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .values-partner .values-left { margin-bottom: 28px; gap: 14px; }
+      .values-partner .values-grid { grid-template-columns: 1fr; gap: 12px; }
+      .values-partner .value-card { display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; padding: 20px; }
+      .values-partner .value-card .value-icon { grid-row: span 2; margin: 0; width: 48px; height: 48px; }
+      .values-partner .value-nr { display: none; }
+    }
+
+    .impressies.impressies-donker { background: var(--black, #0a0a0a); color: #fff; }
+    .impressies-donker .impressies-head h2 { color: #fff; }
+    .impressies-donker .section-label { color: #3ddc84; }
+    .impressies-donker .section-label::before { background: #3ddc84; }
+    .impressies-donker .impressies-head .btn-outline { color: #fff; border-color: rgba(255,255,255,.5); }
+    .impressies-donker .impressies-head .btn-outline:hover { background: #fff; color: #0a0a0a; border-color: #fff; }
+    .impressies-donker .impressie-item { background: #1a1a1a; }
     /* ═══ MENU-FOOTER (scripts/zet-menu-footer.py) ═══ */
     .nav-wa { display:inline-flex !important; align-items:center; justify-content:center; width:38px; height:38px; padding:0 !important; border-radius:50%; color:#0a0a0a !important; border:1.5px solid #e2e2e2; transition:background .2s, color .2s, border-color .2s; }
     .nav-wa:hover { background:#25D366; border-color:#25D366; color:#fff !important; }
@@ -4012,6 +4051,52 @@
       .footer-grid.footer-grid-5 { grid-template-columns:1fr 1fr; gap:28px; }
       .footer-col h3 { margin-bottom:6px; }
     }
+    /* ═══ CONTRAST (WCAG AA): donkerder groen voor knoppen en kleine groene tekst ═══ */
+    :root { --green-knop: #008443; --green-knop-hover: #006f38; --gray-400: #707070 !important; }
+    .btn-green, .nav-cta, .mobile-menu-cta, #page-home .hero-btns .btn-black, .designer-btn.primary,
+    .home-benjamin-foto, .footer-col .footer-benjamin-foto, .dg-benjamin-foto, .pd-benjamin-foto,
+    .stagger-card.center, .stagger-card.center .stagger-avatar, .newsletter-form button[type="submit"], .newsletter-form button:not([type]) {
+      background-color: var(--green-knop) !important; border-color: var(--green-knop) !important; }
+    .btn-green:hover, .nav-cta:hover, .mobile-menu-cta:hover, #page-home .hero-btns .btn-black:hover { background-color: var(--green-knop-hover) !important; border-color: var(--green-knop-hover) !important; }
+    .dg-maten li::before, .dg-stap::before, .bedankt-stappen li::before { background: var(--green-knop) !important; }
+    .stagger-avatar { background: var(--green-knop); color: #fff; }
+    .stagger-card.center .stagger-label { background: #fff; color: #006b35; }
+    .stagger-card.center .stagger-author-org { color: rgba(255,255,255,.88); }
+    .stagger-author-org { color: #6e6e6e; }
+    .logo-band-label, .logo-band-label small { color: #666 !important; opacity: 1 !important; }
+    footer .footer-desc, footer .footer-col a, footer .footer-col span { color: rgba(255,255,255,.66); }
+    footer .footer-benjamin > span:last-child { color: rgba(255,255,255,.75); }
+    footer .footer-bottom, footer .footer-bottom span, footer .footer-bottom a, footer .hp-cookie-link { color: rgba(255,255,255,.62) !important; }
+    /* kleine groene tekst op lichte achtergrond */
+    .values .section-label, .process .section-label, .reviews .section-label, .blog-teaser-section .section-label,
+    .reviews-head .section-label, .dg-toep-link, .dg-meer a, .blog-verder small, .mobile-menu-doelgroep { color: var(--green-knop) !important; }
+    .stagger-quote::before { content: "\201C"; }
+    .stagger-card.center .stagger-text { color: #fff !important; }
+    .stagger-label { color: #006b35; }
+    .stagger-author-org { color: #555 !important; }
+    .stagger-card.center .stagger-author-org { color: rgba(255,255,255,.9) !important; }
+    .trust-pill:not(.trust-pill-neutral) { color: #00703a !important; }
+    .stat-lbl, .value-nr, .blog-card-date { color: #6b6b6b !important; }
+    .product-card-btn { background-color: var(--green-knop) !important; border-color: var(--green-knop) !important; color: #fff !important; }
+    .step-num, .blog-card-link { color: var(--green-knop) !important; }
+    .stagger-card.center, .stagger-avatar, .stagger-card.center .stagger-avatar { background-color: #007a3d !important; border-color: #007a3d !important; }
+    .stagger-card.center .stagger-author-org { color: #fff !important; }
+    .stagger-label { color: #005a2c !important; }
+    .dg-faq-meer a, .product-delivery a, .pd-kaart-label, .product-card-minafname { color: #00703a !important; }
+    .kleur-aantal { color: #6b6b6b !important; }
+    .breadcrumb i { color: rgba(255,255,255,.6) !important; }
+    .stagger-avatar { background-color: #006b35 !important; }
+    .dg-sub-link, .section-label { color: var(--green-knop); }
+    .blog-article-date-line { color: #6b6b6b !important; }
+    .blog-article-cat.tag-tips { color: #1d4ed8 !important; }
+    .dg-sub-link, .team-card-role, .faq-cat-link.active, .contact-optie-tijd, .contact-optie-actie, .file-upload span, .faq-content a, .faq-answer a { color: #00703a !important; }
+    .about-intro .lbl, .team-section .lbl, .about-team .lbl { color: var(--green-knop) !important; }
+    .file-upload-area span, .file-upload span { color: #00703a !important; }
+    .home-offerte .section-label, .cta-section .section-label, .cta-inner .section-label, .cta-inner .lbl, .collectie .section-label, .impressies-donker .section-label { color: #3ddc84 !important; }
+    .stat-item-lbl { color: rgba(255,255,255,.7) !important; }
+    .tl-dot, .pc-staal-meer, .pc-stalen span, .product-card-kleuren span { color: #6b6b6b !important; }
+    .btn-meer-info { color: #00703a !important; }
+    /* einde CONTRAST */
     /* einde MENU-FOOTER */
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -4089,7 +4174,8 @@
       </div>
 
       <h1 class="hero-h1 hero-h1-partner">
-        <span class="line"><span>Jouw merchandise&shy;partner.</span></span>
+        <span class="line"><span>Jouw</span></span>
+        <span class="line"><span class="hero-h1-woord">merchandisepartner.</span></span>
         <span class="hero-h1-rest">Van het eerste ontwerp tot de laatste bestelling.</span>
       </h1>
 
@@ -4220,7 +4306,7 @@
   </div>
 
   <!-- ═══════════════ PARTNERBELOFTES ═══════════════ -->
-  <section class="values">
+  <section class="values values-partner">
     <div class="values-left reveal">
       <span class="section-label">Waarom Hockeypolo</span>
       <h2>Een partner,<br><em>geen webshop</em></h2>
@@ -4232,6 +4318,7 @@
 
     <div class="values-grid">
       <div class="value-card reveal">
+        <span class="value-nr" aria-hidden="true">01</span>
         <div class="value-icon">
           <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>
         </div>
@@ -4239,6 +4326,7 @@
         <div class="value-text">Benjamin helpt je van het eerste ontwerp tot de laatste bestelling. Geen callcenter, geen doorverwijzingen.</div>
       </div>
       <div class="value-card reveal">
+        <span class="value-nr" aria-hidden="true">02</span>
         <div class="value-icon">
           <svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M5 15a7 7 0 0 0 12 3M19 9a7 7 0 0 0-12-3"/></svg>
         </div>
@@ -4246,6 +4334,7 @@
         <div class="value-text">We bewaren je ontwerp en kleuren, zodat een nabestelling precies hetzelfde wordt.</div>
       </div>
       <div class="value-card reveal">
+        <span class="value-nr" aria-hidden="true">03</span>
         <div class="value-icon">
           <svg viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/></svg>
         </div>
@@ -4253,6 +4342,7 @@
         <div class="value-text">Vaste momenten zoals een lustrum, beurs of nieuwe lichting? We plannen ze samen vooruit.</div>
       </div>
       <div class="value-card reveal">
+        <span class="value-nr" aria-hidden="true">04</span>
         <div class="value-icon">
           <svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>
         </div>
@@ -4370,7 +4460,7 @@
   </section>
 
   <!-- ═══════════════ IMPRESSIES ═══════════════ -->
-  <section class="impressies">
+  <section class="impressies impressies-donker">
     <div class="impressies-head reveal">
       <div>
         <span class="section-label">Projecten</span>
@@ -9894,7 +9984,7 @@
       card.onclick = () => staggerMove(pos);
       const starSvg = '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
       card.innerHTML = `
-        <div class="stagger-quote">&ldquo;</div>
+        <div class="stagger-quote" aria-hidden="true"></div>
         <div class="stagger-stars">${starSvg.repeat(5)}</div>
         <p class="stagger-text">${d.text}</p>
         <div class="stagger-footer">

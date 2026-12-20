@@ -28,18 +28,18 @@
   var SEGMENTEN = ['bedrijven', 'studenten', 'evenementen'];
 
   var CSS = '' +
-    '.hpa{--g:#00A652;--gd:#008c45;font-family:Inter,system-ui,sans-serif;color:#0a0a0a}' +
+    '.hpa{--g:#008443;--gd:#006f38;font-family:Inter,system-ui,sans-serif;color:#0a0a0a}' +
     '.hpa-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}' +
     '.hpa-veld{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-width:0}' +
     '.hpa-veld.breed{grid-column:1/-1}' +
     '.hpa label,.hpa .hpa-lbl{font-family:"Space Grotesk",Inter,sans-serif;font-size:14px;font-weight:600;color:#0a0a0a}' +
-    '.hpa .hpa-opt{font-weight:400;color:#777;font-size:13px}' +
+    '.hpa .hpa-opt{font-weight:400;color:#666;font-size:13px}' +
     '.hpa input[type=text],.hpa input[type=email],.hpa input[type=tel],.hpa input[type=date],.hpa select,.hpa textarea{' +
       'font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #d9d9d9;border-radius:8px;background:#fff;color:#0a0a0a;transition:border-color .2s}' +
     '.hpa textarea{min-height:96px;resize:vertical}' +
     '.hpa input:focus,.hpa select:focus,.hpa textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(0,166,82,.15)}' +
     '.hpa [aria-invalid=true]{border-color:#d93025!important}' +
-    '.hpa-hint{font-size:12.5px;color:#777;margin:0}' +
+    '.hpa-hint{font-size:12.5px;color:#666;margin:0}' +
     '.hpa-bestand{position:relative;border:1.5px dashed #cfcfcf;border-radius:8px;padding:16px;text-align:center;font-size:14px;color:#555;cursor:pointer;transition:border-color .2s,background .2s}' +
     '.hpa-bestand:hover,.hpa-bestand.sleep{border-color:var(--g);background:rgba(0,166,82,.04)}' +
     '.hpa-bestand input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}' +
@@ -55,7 +55,7 @@
     '.hpa-knop svg{width:14px;height:14px}' +
     '.hpa-fout{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;background:#fdecea;color:#a1261b;font-size:14px}' +
     '.hpa-fout.toon{display:block}' +
-    '.hpa-klein{font-size:12.5px;color:#777;margin-top:12px}' +
+    '.hpa-klein{font-size:12.5px;color:#666;margin-top:12px}' +
     '.hpa-klein a{color:inherit}' +
     '@media (max-width:640px){.hpa-grid{grid-template-columns:1fr}.hpa-knop{width:100%}}';
 
