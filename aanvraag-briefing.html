@@ -644,7 +644,10 @@
         if (val('f-email')) fd.set('_replyto', val('f-email'));
         fd.set('Referentie', j.id || '-'); if (val('f-naam')) fd.set('Naam', val('f-naam'));
         fd.set('Briefing', j.samenvatting || '');
-        await fetch('https://formsubmit.co/info@hockeypolo.com', { method: 'POST', mode: 'no-cors', body: fd }).catch(function () {});
+        await Promise.race([
+          fetch('https://formsubmit.co/info@hockeypolo.com', { method: 'POST', mode: 'no-cors', body: fd, keepalive: true }).catch(function () {}),
+          new Promise(function (r) { setTimeout(r, 4000); })
+        ]);
       }
       if (window.hpEvent) window.hpEvent('briefing_verzonden', { segment: (window.hpSegment && window.hpSegment()) || 'onbekend' });
       loading.classList.remove('show');

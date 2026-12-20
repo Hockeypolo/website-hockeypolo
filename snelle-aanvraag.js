@@ -267,8 +267,10 @@
       'Pagina': d.pagina, 'Via advertentie': d.via_advertentie, 'Logo-links': d.logos.join('\n')
     };
     Object.keys(velden).forEach(function (k) { if (velden[k]) fd.set(k, velden[k]); });
-    return fetch('https://formsubmit.co/info@hockeypolo.com', { method: 'POST', mode: 'no-cors', body: fd })
-      .catch(function () {});   // de aanvraag staat al in de sheet
+    // Nooit laten hangen: de aanvraag staat al in de sheet, dus na 4 s door
+    var verzonden = fetch('https://formsubmit.co/info@hockeypolo.com', { method: 'POST', mode: 'no-cors', body: fd, keepalive: true })
+      .catch(function () {});
+    return Promise.race([verzonden, new Promise(function (r) { setTimeout(r, 4000); })]);
   }
 
   function start() {
