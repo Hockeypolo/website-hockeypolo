@@ -201,6 +201,14 @@
       .usp-item:first-child { opacity: 1; }
     }
 
+  
+    /* ═══ MOBIEL: tikdoelen en leesbaarheid ═══════════════════════ */
+    @media (max-width: 640px) {
+      .footer-col a { padding: 9px 0; margin-bottom: 0 !important; }
+      .footer-col h4 { margin-bottom: 6px; }
+      .footer-bottom a, .hp-cookie-link { display: inline-block; padding: 8px 2px; }
+      .product-card-minafname { font-size: 12px; }
+    }
     /* ═══ Kleurkiezer + galerij (catalogus) ═══════════════════════ */
     .kleur-kiezer { margin-bottom: 22px; }
     .kleur-kop { font-family:var(--font-head); font-size:13px; font-weight:600;
@@ -316,14 +324,6 @@
     .nav-links:has(.nav-voorwie) { gap: 24px; }
     .mobile-menu-doelgroep { color: var(--green) !important; }
   
-    /* ═══ MOBIEL: tikdoelen en leesbaarheid ═══════════════════════ */
-    @media (max-width: 640px) {
-      .footer-col a { padding: 9px 0; margin-bottom: 0 !important; }
-      .footer-col h4 { margin-bottom: 6px; }
-      .footer-bottom a, .hp-cookie-link { display: inline-block; padding: 8px 2px; }
-      .product-card-minafname { font-size: 12px; }
-    }
-  
     /* ═══ DOELGROEPPAGINA ═════════════════════════════════════════ */
     .dg-wrap { max-width: 1200px; margin: 0 auto; padding: 0 80px; }
     .dg-sectie { padding: 80px 0; }
@@ -419,6 +419,7 @@
     .dg-offerte-info .dg-contact { margin-top: 28px; font-size: 14px; color: rgba(255,255,255,.6); line-height: 1.7; }
     .dg-offerte-info .dg-contact a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
     .dg-form { background: var(--white); color: var(--black); border-radius: 18px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+    .dg-form-snel { display: block; }
     .dg-veld { display: flex; flex-direction: column; gap: 6px; }
     .dg-veld.vol { grid-column: 1 / -1; }
     .dg-veld label, .dg-veld legend { font-family: var(--font-head); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gray-600); }
@@ -614,29 +615,12 @@
         <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span>Heldere offerte, geen verplichtingen</span></li>
         <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span>Sinds 2005, 500+ projecten</span></li>
       </ul>
-      <p class="dg-contact">Liever direct contact? Mail <a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a> of bel <a href="tel:+31614200114">+31 6 14200114</a>.<br>Logo's en uitgebreide wensen kun je ook kwijt via <a href="/aanvraag?segment=evenementen">Start project</a>.</p>
+      <p class="dg-contact">Liever direct contact? Mail <a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a> of bel <a href="tel:+31614200114">+31 6 14200114</a>.</p>
     </div>
 
-    <form class="dg-form" id="dg-form" novalidate>
-      <div class="dg-veld"><label for="dg-naam">Naam *</label><input id="dg-naam" name="Naam" autocomplete="name" required></div>
-      <div class="dg-veld"><label for="dg-org">Evenement of organisatie <span class="opt">(optioneel)</span></label><input id="dg-org" name="Organisatie" autocomplete="organization" placeholder="Naam van het evenement of de organisatie"></div>
-      <div class="dg-veld"><label for="dg-email">E-mailadres *</label><input id="dg-email" name="E-mail" type="email" autocomplete="email" required></div>
-      <div class="dg-veld"><label for="dg-tel">Telefoon <span class="opt">(optioneel)</span></label><input id="dg-tel" name="Telefoon" type="tel" autocomplete="tel"></div>
-      <div class="dg-veld vol"><label for="dg-type">Waarvoor?</label><select id="dg-type" name="Type aanvraag"><option value="">Maak een keuze</option><option>Hardloop- en sportevenementen</option><option>Festivals en horeca</option><option>Beurzen en klantdagen</option><option>Iets anders</option></select></div>
-      <fieldset class="dg-veld vol"><legend>Interesse in <span class="opt">(meerdere mogelijk)</span></legend><div class="dg-chips"><label class="dg-chip"><input type="checkbox" name="product" value="Sportshirts"><span>Sportshirts</span></label><label class="dg-chip"><input type="checkbox" name="product" value="T-shirts"><span>T-shirts</span></label><label class="dg-chip"><input type="checkbox" name="product" value="Schorten"><span>Schorten</span></label><label class="dg-chip"><input type="checkbox" name="product" value="Vlaggen"><span>Vlaggen</span></label><label class="dg-chip"><input type="checkbox" name="product" value="Caps"><span>Caps</span></label><label class="dg-chip"><input type="checkbox" name="product" value="Tote Bags"><span>Tote Bags</span></label><label class="dg-chip"><input type="checkbox" name="product" value="Iets anders"><span>Iets anders</span></label></div></fieldset>
-      <div class="dg-veld"><label for="dg-aantal">Aantal (ongeveer) <span class="opt">(optioneel)</span></label><input id="dg-aantal" name="Aantal" inputmode="numeric" placeholder="Bijv. 40"></div>
-      <div class="dg-veld"><label for="dg-datum">Nodig op <span class="opt">(optioneel)</span></label><input id="dg-datum" name="Gewenste leverdatum" type="date"></div>
-      <div class="dg-veld vol"><label for="dg-bericht">Je vraag of wensen *</label><textarea id="dg-bericht" name="Bericht" required placeholder="Bijv. kleuren, logo-plaatsing, maten of een idee dat je hebt."></textarea></div>
-      <div class="dg-veld vol"><label for="dg-hoe">Hoe heb je ons gevonden? *</label><select id="dg-hoe" name="hoe_gevonden" required><option value="">Maak een keuze</option><option>Google-advertentie</option><option>Google (gewoon zoeken)</option><option>Instagram</option><option>LinkedIn</option><option>Aanbeveling / via via</option><option>Eerder klant</option><option>Anders</option></select></div>
-      <div class="dg-honing" aria-hidden="true"><label for="dg-honey">Laat dit veld leeg</label><input id="dg-honey" name="_honey" tabindex="-1" autocomplete="off"></div>
-      <input type="hidden" name="segment" value="evenementen">
-      <input type="hidden" name="via_advertentie" value="nee">
-      <div class="dg-verstuur">
-        <button type="submit" class="btn btn-green" id="dg-knop">Verstuur aanvraag <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
-        <p class="dg-melding" id="dg-melding" role="alert"></p>
-        <p class="dg-privacy">We gebruiken je gegevens alleen om je aanvraag te behandelen. Zie onze <a href="/privacyverklaring">privacyverklaring</a>.</p>
-      </div>
-    </form>
+    <div class="dg-form dg-form-snel">
+      <div class="hp-aanvraag" data-segment="evenementen" data-formulier="Doelgroeppagina"></div>
+    </div>
   </div>
 </section>
 </div>
@@ -822,64 +806,14 @@
 })();
 </script>
 
+<script src="/snelle-aanvraag.js" defer></script>
 <script>
-// Doelgroeppagina: subdoelgroep onthouden in het formulier + versturen naar FormSubmit
-(function () {
-  var form = document.getElementById('dg-form');
-  var type = document.getElementById('dg-type');
-  document.querySelectorAll('[data-sub]').forEach(function (a) {
-    a.addEventListener('click', function () { type.value = a.dataset.sub; });
-  });
-  // Bij binnenkomst via /evenementen#subdoelgroep ook het type voorinvullen
-  var start = document.querySelector('.dg-tegel[href="' + location.hash + '"]');
-  if (start) type.value = start.dataset.sub;
-
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var melding = document.getElementById('dg-melding');
-    var knop = document.getElementById('dg-knop');
-    var verplicht = ['dg-naam', 'dg-email', 'dg-bericht', 'dg-hoe'];
-    var fout = null;
-    verplicht.forEach(function (id) {
-      var el = document.getElementById(id);
-      var ok = el.value.trim() && (el.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
-      el.classList.toggle('ongeldig', !ok);
-      if (!ok && !fout) fout = el;
-    });
-    if (fout) {
-      melding.textContent = 'Vul je naam, e-mailadres, je vraag en hoe je ons gevonden hebt in.';
-      fout.focus();
-      return;
-    }
-    melding.textContent = '';
-    knop.disabled = true;
-    knop.firstChild.textContent = 'Versturen… ';
-
-    var fd = new FormData(form);
-    var producten = fd.getAll('product');
-    fd.delete('product');
-    if (producten.length) fd.set('Producten', producten.join(', '));
-    if (window.hpVoegHerkomstToe) window.hpVoegHerkomstToe(fd, 'evenementen');
-    var naam = fd.get('Naam'), org = fd.get('Organisatie');
-    fd.set('_subject', 'Nieuwe aanvraag Evenementen – ' + naam + (org ? ' (' + org + ')' : ''));
-    fd.set('_replyto', fd.get('E-mail'));
-    fd.set('_template', 'table');
-    fd.set('_captcha', 'false');
-    fd.set('Pagina', location.pathname);
-
-    if (window.hpStuurNaarSheet) window.hpStuurNaarSheet(fd, 'Doelgroeppagina');
-    fetch('https://formsubmit.co/info@hockeypolo.com', { method: 'POST', mode: 'no-cors', body: fd })
-      .then(function () {
-        if (window.hpMarkeerAanvraag) window.hpMarkeerAanvraag();
-        window.location.href = window.hpUrl ? window.hpUrl('/aanvraag/bedankt') : '/aanvraag/bedankt';
-      })
-      .catch(function () {
-        knop.disabled = false;
-        knop.firstChild.textContent = 'Verstuur aanvraag ';
-        melding.textContent = 'Verzenden lukte niet. Probeer het opnieuw of mail naar info@hockeypolo.com.';
-      });
-  });
-})();
+// Klik op een subdoelgroep-tegel: zet die alvast in "Wat en hoeveel"
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-sub]');
+  var wat = document.querySelector('.hp-aanvraag textarea[name="wat"]');
+  if (a && wat && !wat.value.trim()) wat.value = a.dataset.sub + ': ';
+});
 </script>
 </body>
 </html>

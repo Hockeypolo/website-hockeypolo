@@ -229,6 +229,10 @@
       "destination": "/evenementen.html"
     },
     {
+      "source": "/aanvraag/briefing",
+      "destination": "/aanvraag-briefing.html"
+    },
+    {
       "source": "/producten/t-shirts",
       "destination": "/producten-t-shirts.html"
     },

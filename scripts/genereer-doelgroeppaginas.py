@@ -165,6 +165,7 @@ CSS = """
     .dg-offerte-info .dg-contact { margin-top: 28px; font-size: 14px; color: rgba(255,255,255,.6); line-height: 1.7; }
     .dg-offerte-info .dg-contact a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
     .dg-form { background: var(--white); color: var(--black); border-radius: 18px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+    .dg-form-snel { display: block; }
     .dg-veld { display: flex; flex-direction: column; gap: 6px; }
     .dg-veld.vol { grid-column: 1 / -1; }
     .dg-veld label, .dg-veld legend { font-family: var(--font-head); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gray-600); }
@@ -396,92 +397,25 @@ def pagina(d, alle, stijl, kop, staart):
         <li>{VINK}<span>Heldere offerte, geen verplichtingen</span></li>
         <li>{VINK}<span>Sinds 2005, 500+ projecten</span></li>
       </ul>
-      <p class="dg-contact">Liever direct contact? Mail <a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a> of bel <a href="tel:+31614200114">+31 6 14200114</a>.<br>Logo's en uitgebreide wensen kun je ook kwijt via <a href="/aanvraag?segment={d["segment"]}">Start project</a>.</p>
+      <p class="dg-contact">Liever direct contact? Mail <a href="mailto:info@hockeypolo.com">info@hockeypolo.com</a> of bel <a href="tel:+31614200114">+31 6 14200114</a>.</p>
     </div>
 
-    <form class="dg-form" id="dg-form" novalidate>
-      <div class="dg-veld"><label for="dg-naam">Naam *</label><input id="dg-naam" name="Naam" autocomplete="name" required></div>
-      <div class="dg-veld"><label for="dg-org">{e(d["organisatie_label"])} <span class="opt">(optioneel)</span></label><input id="dg-org" name="Organisatie" autocomplete="organization" placeholder="{e(d["organisatie_placeholder"])}"></div>
-      <div class="dg-veld"><label for="dg-email">E-mailadres *</label><input id="dg-email" name="E-mail" type="email" autocomplete="email" required></div>
-      <div class="dg-veld"><label for="dg-tel">Telefoon <span class="opt">(optioneel)</span></label><input id="dg-tel" name="Telefoon" type="tel" autocomplete="tel"></div>
-      <div class="dg-veld vol"><label for="dg-type">Waarvoor?</label><select id="dg-type" name="Type aanvraag"><option value="">Maak een keuze</option>{sub_opties}<option>Iets anders</option></select></div>
-      <fieldset class="dg-veld vol"><legend>Interesse in <span class="opt">(meerdere mogelijk)</span></legend><div class="dg-chips">{chips}</div></fieldset>
-      <div class="dg-veld"><label for="dg-aantal">Aantal (ongeveer) <span class="opt">(optioneel)</span></label><input id="dg-aantal" name="Aantal" inputmode="numeric" placeholder="Bijv. 40"></div>
-      <div class="dg-veld"><label for="dg-datum">Nodig op <span class="opt">(optioneel)</span></label><input id="dg-datum" name="Gewenste leverdatum" type="date"></div>
-      <div class="dg-veld vol"><label for="dg-bericht">Je vraag of wensen *</label><textarea id="dg-bericht" name="Bericht" required placeholder="Bijv. kleuren, logo-plaatsing, maten of een idee dat je hebt."></textarea></div>
-      <div class="dg-veld vol"><label for="dg-hoe">Hoe heb je ons gevonden? *</label><select id="dg-hoe" name="hoe_gevonden" required><option value="">Maak een keuze</option>{hoe}</select></div>
-      <div class="dg-honing" aria-hidden="true"><label for="dg-honey">Laat dit veld leeg</label><input id="dg-honey" name="_honey" tabindex="-1" autocomplete="off"></div>
-      <input type="hidden" name="segment" value="{d["segment"]}">
-      <input type="hidden" name="via_advertentie" value="nee">
-      <div class="dg-verstuur">
-        <button type="submit" class="btn btn-green" id="dg-knop">Verstuur aanvraag {PIJL}</button>
-        <p class="dg-melding" id="dg-melding" role="alert"></p>
-        <p class="dg-privacy">We gebruiken je gegevens alleen om je aanvraag te behandelen. Zie onze <a href="/privacyverklaring">privacyverklaring</a>.</p>
-      </div>
-    </form>
+    <div class="dg-form dg-form-snel">
+      <div class="hp-aanvraag" data-segment="{d["segment"]}" data-formulier="Doelgroeppagina"></div>
+    </div>
   </div>
 </section>
 </div>
 
 {staart}
+<script src="/snelle-aanvraag.js" defer></script>
 <script>
-// Doelgroeppagina: subdoelgroep onthouden in het formulier + versturen naar FormSubmit
-(function () {{
-  var form = document.getElementById('dg-form');
-  var type = document.getElementById('dg-type');
-  document.querySelectorAll('[data-sub]').forEach(function (a) {{
-    a.addEventListener('click', function () {{ type.value = a.dataset.sub; }});
-  }});
-  // Bij binnenkomst via /{slug}#subdoelgroep ook het type voorinvullen
-  var start = document.querySelector('.dg-tegel[href="' + location.hash + '"]');
-  if (start) type.value = start.dataset.sub;
-
-  form.addEventListener('submit', function (ev) {{
-    ev.preventDefault();
-    var melding = document.getElementById('dg-melding');
-    var knop = document.getElementById('dg-knop');
-    var verplicht = ['dg-naam', 'dg-email', 'dg-bericht', 'dg-hoe'];
-    var fout = null;
-    verplicht.forEach(function (id) {{
-      var el = document.getElementById(id);
-      var ok = el.value.trim() && (el.type !== 'email' || /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(el.value.trim()));
-      el.classList.toggle('ongeldig', !ok);
-      if (!ok && !fout) fout = el;
-    }});
-    if (fout) {{
-      melding.textContent = 'Vul je naam, e-mailadres, je vraag en hoe je ons gevonden hebt in.';
-      fout.focus();
-      return;
-    }}
-    melding.textContent = '';
-    knop.disabled = true;
-    knop.firstChild.textContent = 'Versturen… ';
-
-    var fd = new FormData(form);
-    var producten = fd.getAll('product');
-    fd.delete('product');
-    if (producten.length) fd.set('Producten', producten.join(', '));
-    if (window.hpVoegHerkomstToe) window.hpVoegHerkomstToe(fd, '{d["segment"]}');
-    var naam = fd.get('Naam'), org = fd.get('Organisatie');
-    fd.set('_subject', 'Nieuwe aanvraag {d["menu"]} – ' + naam + (org ? ' (' + org + ')' : ''));
-    fd.set('_replyto', fd.get('E-mail'));
-    fd.set('_template', 'table');
-    fd.set('_captcha', 'false');
-    fd.set('Pagina', location.pathname);
-
-    if (window.hpStuurNaarSheet) window.hpStuurNaarSheet(fd, 'Doelgroeppagina');
-    fetch('https://formsubmit.co/info@hockeypolo.com', {{ method: 'POST', mode: 'no-cors', body: fd }})
-      .then(function () {{
-        if (window.hpMarkeerAanvraag) window.hpMarkeerAanvraag();
-        window.location.href = window.hpUrl ? window.hpUrl('/aanvraag/bedankt') : '/aanvraag/bedankt';
-      }})
-      .catch(function () {{
-        knop.disabled = false;
-        knop.firstChild.textContent = 'Verstuur aanvraag ';
-        melding.textContent = 'Verzenden lukte niet. Probeer het opnieuw of mail naar info@hockeypolo.com.';
-      }});
-  }});
-}})();
+// Klik op een subdoelgroep-tegel: zet die alvast in "Wat en hoeveel"
+document.addEventListener('click', function (e) {{
+  var a = e.target.closest && e.target.closest('[data-sub]');
+  var wat = document.querySelector('.hp-aanvraag textarea[name="wat"]');
+  if (a && wat && !wat.value.trim()) wat.value = a.dataset.sub + ': ';
+}});
 </script>
 </body>
 </html>

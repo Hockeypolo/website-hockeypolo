@@ -3943,6 +3943,27 @@
       /* Tijdens typen schuift het shirt mee weg, zodat het toetsenbord het veld niet bedekt */
       #page-ontwerp-tool .designer-grid.is-typen > div:first-child { position: static; box-shadow: none; }
     }
+
+/* ═══ BEDANKT ═══ */
+.bedankt{background:var(--gray-50,#fafafa);padding:clamp(40px,8vw,96px) clamp(16px,5vw,80px);display:flex;justify-content:center}
+.bedankt-kaart{max-width:640px;width:100%;background:#fff;border-radius:16px;padding:clamp(24px,5vw,48px);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.bedankt-foto{width:88px;height:88px;border-radius:50%;background:rgba(0,166,82,.12);color:#00A652;display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:36px;font-weight:700;margin-bottom:24px;background-size:cover;background-position:center}
+.bedankt .breadcrumb{margin-bottom:12px}
+.bedankt h2{font-family:var(--font-h);font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.03em;margin-bottom:14px}
+.bedankt-lead{font-size:17px;line-height:1.7;color:var(--gray-600)}
+.bedankt-meer{margin-top:32px;padding:24px;border:1.5px solid #00A652;border-radius:12px}
+.bedankt-meer h3,.bedankt-wa h3{font-family:var(--font-h);font-size:18px;margin-bottom:6px}
+.bedankt-meer p,.bedankt-wa p{font-size:15px;line-height:1.6;color:var(--gray-600);margin-bottom:16px}
+.bedankt-wa{margin-top:20px;padding:24px;background:var(--gray-50,#fafafa);border-radius:12px}
+.bedankt-wa-knop{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:14px 20px;border-radius:8px;min-height:48px}
+.bedankt-stappen{list-style:none;counter-reset:st;margin:32px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.bedankt-stappen li{counter-increment:st;display:grid;grid-template-columns:32px 1fr;column-gap:14px;font-size:15px}
+.bedankt-stappen li::before{content:counter(st);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:#00A652;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.bedankt-stappen span{color:var(--gray-600)}
+.bedankt-terug{margin-top:28px;font-size:14px;color:var(--gray-600)}
+.bedankt-terug a{color:inherit}
+@media (max-width:640px){.bedankt-meer .btn,.bedankt-wa-knop{width:100%;justify-content:center}}
+
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
 
@@ -6717,10 +6738,10 @@
           <span class="contact-optie-actie">Formulier hieronder &darr;</span>
         </a>
         <a class="contact-optie" href="/aanvraag">
-          <span class="contact-optie-tijd">± 5 minuten · 9 korte stappen</span>
-          <strong>Project al helder? Projectformulier</strong>
-          <span>Product, aantallen, logo's, kleuren, maten, budget en deadline. Dan krijg je sneller een complete offerte.</span>
-          <span class="contact-optie-actie">Start projectformulier &rarr;</span>
+          <span class="contact-optie-tijd">± 1 minuut</span>
+          <strong>Offerte aanvragen</strong>
+          <span>Wat en hoeveel, eventueel je logo erbij. Binnen 1 werkdag een voorstel met prijs en levertijd.</span>
+          <span class="contact-optie-actie">Offerte aanvragen &rarr;</span>
         </a>
       </div>
       <h3>Stuur ons een bericht</h3>
@@ -6781,10 +6802,13 @@
           <select id="cf-hoe" name="hoe_gevonden" class="form-select" required>
             <option value="">Maak een keuze...</option>
             <option>Google-advertentie</option>
-            <option>Google (gewoon zoeken)</option>
+            <option>Google Search</option>
+            <option>Google Maps</option>
+            <option>ChatGPT of andere AI</option>
             <option>Instagram</option>
             <option>LinkedIn</option>
-            <option>Aanbeveling / via via</option>
+            <option>Mond-tot-mond</option>
+            <option>Gezien bij een ander</option>
             <option>Eerder klant</option>
             <option>Anders</option>
           </select>
@@ -7107,77 +7131,38 @@
 ═══════════════════════════════════════════════════════════════ -->
 <div class="page" id="page-bedankt">
 
-  <div class="page-hero split">
-  <div class="page-hero-grid">
-    <div class="page-hero-inner">
-      <div class="breadcrumb"><a href="/">Home</a> <i>/</i> <a href="/contact">Start Project</a> <i>/</i> <span>Bedankt</span></div>
-      <span class="lbl">Aanvraag ontvangen</span>
-      <h2>Gelukt! We <em>nemen contact</em> op</h2>
-      <p>Je aanvraag is succesvol verstuurd. We reageren binnen één werkdag.</p>
-      <div class="ph-btns"><a class="btn btn-green" href="/projecten">Bekijk impressies <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a><a class="btn btn-outline-white" href="/">Terug naar home</a></div>
-      <ul class="ph-feiten"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span>Reactie binnen één werkdag</span></li></ul>
-    </div>
-    <div class="page-hero-foto"><img src="/fotomateriaal/paginaheroes/bedankt.webp" alt="Dispuut Keizersnee in sportshirts van Hockeypolo" width="1100" height="733" loading="lazy" decoding="async" style="object-position:center"></div>
-  </div>
-  </div>
+  <section class="bedankt">
+    <div class="bedankt-kaart reveal">
+      <div class="bedankt-foto" data-plaatshouder="foto-benjamin" role="img" aria-label="Foto van Benjamin volgt">B</div>
+      <div class="breadcrumb"><a href="/">Home</a> <i>/</i> <a href="/aanvraag">Offerte aanvragen</a> <i>/</i> <span>Bedankt</span></div>
+      <h2>Dank je, je aanvraag is binnen</h2>
+      <p class="bedankt-lead">Ik ben Benjamin en ik kijk zelf naar je aanvraag. Binnen <strong>1 werkdag</strong> heb je een voorstel van me, met prijs en levertijd.</p>
 
-  <section style="background:var(--white);padding:clamp(48px,8vw,80px) clamp(16px,5vw,80px) clamp(64px,10vw,120px);display:flex;justify-content:center;">
-    <div class="reveal" style="max-width:640px;width:100%;text-align:center;">
-
-      <!-- Checkmark icon -->
-      <div style="width:96px;height:96px;border-radius:50%;background:rgba(0,166,82,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 32px;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#00A652" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px;">
-          <path d="M20 6L9 17l-5-5"/>
-        </svg>
+      <div class="bedankt-meer">
+        <h3>Wil je de offerte nog preciezer?</h3>
+        <p>Vertel iets meer over logo's, kleuren, maten en budget. Het is optioneel en kost ongeveer 2 minuten.</p>
+        <a class="btn btn-green" id="bedankt-briefing" href="/aanvraag/briefing">Vertel meer (2 minuten) <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
       </div>
 
-      <h2 style="font-family:var(--font-h);font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.03em;margin-bottom:16px;">Bedankt voor je aanvraag!</h2>
-      <p style="font-size:16px;line-height:1.75;color:var(--gray-600);margin-bottom:48px;">We hebben je bericht ontvangen en nemen binnen <strong>één werkdag</strong> contact met je op om de details te bespreken. Je hoort snel van ons!</p>
-
-      <!-- Wat nu? -->
-      <div style="background:var(--gray-50,#f9f9f9);border-radius:16px;padding:clamp(20px,5vw,40px);text-align:left;margin-bottom:48px;">
-        <h3 style="font-family:var(--font-h);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400,#999);margin-bottom:24px;">Wat kun je verwachten?</h3>
-        <div style="display:flex;flex-direction:column;gap:20px;">
-          <div style="display:flex;gap:16px;align-items:flex-start;">
-            <div style="width:32px;height:32px;border-radius:50%;background:#00A652;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:13px;font-weight:700;flex-shrink:0;">1</div>
-            <div>
-              <p style="font-family:var(--font-h);font-size:14px;font-weight:600;margin-bottom:4px;">Persoonlijk contact</p>
-              <p style="font-size:14px;color:var(--gray-600);line-height:1.6;">We bellen of mailen je binnen één werkdag met vragen en een eerste indicatie.</p>
-            </div>
-          </div>
-          <div style="display:flex;gap:16px;align-items:flex-start;">
-            <div style="width:32px;height:32px;border-radius:50%;background:#00A652;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:13px;font-weight:700;flex-shrink:0;">2</div>
-            <div>
-              <p style="font-family:var(--font-h);font-size:14px;font-weight:600;margin-bottom:4px;">Offerte op maat</p>
-              <p style="font-size:14px;color:var(--gray-600);line-height:1.6;">Je ontvangt een gedetailleerde offerte afgestemd op jouw wensen en aantallen.</p>
-            </div>
-          </div>
-          <div style="display:flex;gap:16px;align-items:flex-start;">
-            <div style="width:32px;height:32px;border-radius:50%;background:#00A652;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:13px;font-weight:700;flex-shrink:0;">3</div>
-            <div>
-              <p style="font-family:var(--font-h);font-size:14px;font-weight:600;margin-bottom:4px;">Productie &amp; levering</p>
-              <p style="font-size:14px;color:var(--gray-600);line-height:1.6;">Na akkoord starten we direct met de productie van jouw merchandise.</p>
-            </div>
-          </div>
-        </div>
+      <div class="bedankt-wa">
+        <p>Haast, of liever even appen? Benjamin helpt je via WhatsApp. Reactie binnen 1 werkdag.</p>
+        <a class="bedankt-wa-knop" href="https://wa.me/31614200114?text=Hoi%20Benjamin%2C%20ik%20heb%20net%20een%20aanvraag%20gedaan%20via%20de%20website." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 000-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.5-.3z"/></svg> WhatsApp Benjamin</a>
       </div>
 
-      <!-- Nieuwsbrief CTA -->
-      <div data-newsletter-variant="full" class="reveal" style="margin: 0 auto 48px; max-width: 540px;"></div>
-
-      <!-- Buttons -->
-      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-        <a href="/" class="btn btn-green">
-          Terug naar home
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px;margin-left:6px;"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
-        </a>
-        <a href="/projecten" class="btn btn-outline" style="background:transparent;border:2px solid var(--gray-200);color:var(--black);padding:12px 28px;border-radius:var(--r);font-family:var(--font-h);font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:border-color .2s,color .2s;">
-          Bekijk onze projecten
-        </a>
-      </div>
-
+      <ol class="bedankt-stappen">
+        <li><strong>Voorstel</strong><span>Binnen 1 werkdag: prijs, levertijd en advies.</span></li>
+        <li><strong>Digitaal ontwerp</strong><span>Je ziet precies hoe het wordt, voordat je akkoord geeft.</span></li>
+        <li><strong>Productie &amp; levering</strong><span>Na akkoord gaan we direct aan de slag.</span></li>
+      </ol>
+      <p class="bedankt-terug"><a href="/projecten">Bekijk projecten</a> · <a href="/">Terug naar home</a></p>
     </div>
   </section>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search), a = document.getElementById('bedankt-briefing');
+    if (a && q.get('id') && q.get('t')) a.href = '/aanvraag/briefing?id=' + encodeURIComponent(q.get('id')) + '&t=' + encodeURIComponent(q.get('t'));
+  })();
+  </script>
 
 <footer>
     <div class="footer-newsletter">

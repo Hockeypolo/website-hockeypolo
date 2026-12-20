@@ -108,3 +108,8 @@ LOSSE_ROUTES = [
     ("/studenten", "/studenten.html"),
     ("/evenementen", "/evenementen.html"),
 ]
+
+# Routes zonder sitemap-entry (noindex)
+VERBORGEN_ROUTES = [
+    ("/aanvraag/briefing", "/aanvraag-briefing.html"),
+]

@@ -10,6 +10,9 @@ Werkt de sheet een keer niet, dan komt de mail gewoon binnen.
 
 ## Status
 
+**Update december 2026 (stap 2):** de code hieronder is uitgebreid met kolommen S t/m W en het koppelen van de briefing aan de juiste rij. Plak de nieuwe code en kies Implementeren → Implementaties beheren → potlood → Nieuwe versie. De URL blijft gelijk. Tot die tijd komen aanvragen gewoon binnen, alleen zonder de nieuwe kolommen.
+
+
 Ingericht op 17-11-2026: Apps Script-project **Website-aanvragen** (web-app, versie 2). De URL staat in `consent.js` (`SHEET_URL`).
 Code aanpassen? Daarna in Apps Script: Implementeren → Implementaties beheren → potlood → Versie: Nieuwe versie → Implementeren (de URL blijft gelijk).
 
@@ -35,7 +38,7 @@ via deze URL, want het script heeft geen `doGet`.
 ## Code
 
 ```javascript
-// Hockeypolo – website-aanvragen naar de sheet (kolommen A t/m R).
+// Hockeypolo – website-aanvragen naar de sheet (kolommen A t/m W).
 // Ontvangt een POST van de website (zie consent.js → hpStuurNaarSheet).
 var TABBLAD = 'Aanvragen';
 var SHEET_ID = '1XHBtOKCA2hn9AnD4zTD281Ot99QtxqKIp0NEM4YZCwE';
@@ -46,6 +49,22 @@ function doPost(e) {
   try {
     var p = (e && e.parameter) || {};
     var v = function (k) { return (p[k] || '').toString().trim(); };
+    var blad = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TABBLAD);
+
+    // Briefing bij een bestaande aanvraag: rij zoeken op Aanvraag-ID (kolom S)
+    if (v('actie') === 'briefing' && v('aanvraag_id')) {
+      var ids = blad.getRange(2, 19, Math.max(blad.getLastRow() - 1, 1), 1).getValues();
+      for (var r = ids.length - 1; r >= 0; r--) {
+        if (ids[r][0] === v('aanvraag_id')) {
+          blad.getRange(r + 2, 23).setValue('ja');                      // W Briefing ingevuld
+          var notities = blad.getRange(r + 2, 18);                       // R Notities
+          notities.setValue((notities.getValue() ? notities.getValue() + '\n\n' : '') + 'Briefing:\n' + v('briefing'));
+          return ContentService.createTextOutput('ok');
+        }
+      }
+      return ContentService.createTextOutput('niet gevonden');
+    }
+
     var eerste = function () {
       for (var i = 0; i < arguments.length; i++) { if (v(arguments[i])) return v(arguments[i]); }
       return '';
@@ -72,12 +91,16 @@ function doPost(e) {
       v('via_advertentie'),                                             // M Via advertentie
       'Website',                                                        // N Invoer
       'nee',                                                            // O Spam
-      'Nieuw', '', ''                                                   // P Status, Q Orderwaarde, R Notities
+      'Nieuw', '', '',                                                  // P Status, Q Orderwaarde, R Notities
+      v('aanvraag_id'),                                                 // S Aanvraag-ID
+      v('pagina'),                                                      // T Pagina
+      v('logo_links'),                                                  // U Logo-links
+      v('herkomst'),                                                    // V Herkomst (UTM/gclid)
+      'nee'                                                             // W Briefing ingevuld
     ];
 
     if (!naam && !v('E-mail')) return ContentService.createTextOutput('leeg');
 
-    var blad = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TABBLAD);
     blad.appendRow(rij);
     blad.getRange(blad.getLastRow(), 1).setNumberFormat('dd-mm-yyyy hh:mm');
     return ContentService.createTextOutput('ok');

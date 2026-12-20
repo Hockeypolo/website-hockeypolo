@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from productteksten import VERBORGEN_SLUGS  # noqa: E402
-from paginas import PAGINAS, LOSSE_ROUTES, DOMEIN  # noqa: E402
+from paginas import PAGINAS, LOSSE_ROUTES, VERBORGEN_ROUTES, DOMEIN  # noqa: E402
 
 WORTEL = Path(__file__).resolve().parent.parent
 VERCEL = WORTEL / "vercel.json"
@@ -38,7 +38,7 @@ def werk_vercel_bij(alle):
     # Rewrites volledig opnieuw: pagina's, losse routes, producten. Geen catch-all.
     paginas = [{"source": p["pad"], "destination": "/" + p["bestand"]}
                for p in PAGINAS if p["pad"] and p["pad"] != "/"]
-    losse = [{"source": s, "destination": d} for s, d in LOSSE_ROUTES]
+    losse = [{"source": s, "destination": d} for s, d in LOSSE_ROUTES + VERBORGEN_ROUTES]
     nieuw = [{"source": f"/producten/{s}", "destination": f"/producten-{s}.html"} for s in alle]
     cfg["rewrites"] = paginas + losse + nieuw
 

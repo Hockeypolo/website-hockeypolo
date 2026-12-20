@@ -175,8 +175,7 @@ DOELGROEPEN = [
 ]
 
 # Opties voor "Hoe heb je ons gevonden?" (zelfde lijst in alle formulieren)
-HOE_GEVONDEN = ["Google-advertentie", "Google (gewoon zoeken)", "Instagram", "LinkedIn",
-                "Aanbeveling / via via", "Eerder klant", "Anders"]
+HOE_GEVONDEN = ["Google-advertentie", "Google Search", "Google Maps", "ChatGPT of andere AI", "Instagram", "LinkedIn", "Mond-tot-mond", "Gezien bij een ander", "Eerder klant", "Anders"]
 
 # Foto + minimum voor producten die niet in het overzicht staan (VERBORGEN_SLUGS)
 VERBORGEN_PRODUCTEN = {

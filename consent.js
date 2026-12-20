@@ -149,6 +149,46 @@
     return doel;
   };
 
+  // Klik-ID's voor het formulier: alleen met toestemming voor marketingcookies
+  window.hpKlikIds = function () { return huidigeKeuze() === 'granted' ? klikIds : null; };
+
+  // UTM-parameters (geen persoonsgegevens). Uit de URL; met toestemming ook
+  // bewaard voor de rest van het bezoek.
+  var UTM_KEY = 'hp_utm';
+  var utm = (function () {
+    var p = new URLSearchParams(location.search), u = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) {
+      if (p.get(k)) u[k] = p.get(k).slice(0, 200);
+    });
+    if (Object.keys(u).length) { if (huidigeKeuze() === 'granted') schrijf('sessionStorage', UTM_KEY, u); return u; }
+    return (huidigeKeuze() === 'granted' && lees('sessionStorage', UTM_KEY)) || {};
+  })();
+  window.hpUtm = function () { return utm; };
+  window.hpHeeftCampagne = function () { return !!klikIds || Object.keys(utm).length > 0; };
+
+  // Doelgroep onthouden binnen het bezoek (voor het segment op /aanvraag e.d.)
+  var SEGMENT_KEY = 'hp_segment';
+  var segmentUitPad = { '/bedrijven': 'bedrijven', '/studenten': 'studenten', '/evenementen': 'evenementen' }[location.pathname.replace(/\/+$/, '')];
+  if (segmentUitPad) schrijf('sessionStorage', SEGMENT_KEY, segmentUitPad);
+  window.hpSegment = function () { return segmentUitPad || lees('sessionStorage', SEGMENT_KEY) || ''; };
+
+  // Eigen meetmomenten: Vercel Analytics (custom events) + Google (via Consent Mode)
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.hpEvent = function (naam, data) {
+    try { window.va('event', { name: naam, data: data || {} }); } catch (e) {}
+    try { gtag('event', naam, data || {}); } catch (e) {}
+  };
+
+  // Klikken op WhatsApp en bellen meten
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var seg = window.hpSegment() || 'onbekend';
+    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) window.hpEvent('whatsapp_klik', { segment: seg });
+    else if (/^tel:/i.test(href)) window.hpEvent('bel_klik', { segment: seg });
+  });
+
   // Kopie van elke aanvraag naar de Google Sheet "Hockeypolo – Website-aanvragen"
   // (Apps Script web-app, zie docs/aanvragen-sheet-apps-script.md). Zolang
   // SHEET_URL leeg is gebeurt er niets. Bestanden gaan nooit mee, alleen tekst.

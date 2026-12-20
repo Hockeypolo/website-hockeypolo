@@ -22,6 +22,7 @@ const ALLOWED_TYPES = [
   'application/pdf',
   'application/postscript',          // .ai / .eps
   'application/illustrator',         // .ai (alternatief)
+  'application/eps', 'application/x-eps', 'image/eps', 'image/x-eps', // .eps (varianten per OS)
   'application/msword',              // .doc
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document', // .docx
   'application/octet-stream'         // fallback voor o.a. .ai zonder mime-type

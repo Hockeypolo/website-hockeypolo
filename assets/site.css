@@ -3787,3 +3787,24 @@
       /* Tijdens typen schuift het shirt mee weg, zodat het toetsenbord het veld niet bedekt */
       #page-ontwerp-tool .designer-grid.is-typen > div:first-child { position: static; box-shadow: none; }
     }
+
+/* ═══ BEDANKT ═══ */
+.bedankt{background:var(--gray-50,#fafafa);padding:clamp(40px,8vw,96px) clamp(16px,5vw,80px);display:flex;justify-content:center}
+.bedankt-kaart{max-width:640px;width:100%;background:#fff;border-radius:16px;padding:clamp(24px,5vw,48px);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.bedankt-foto{width:88px;height:88px;border-radius:50%;background:rgba(0,166,82,.12);color:#00A652;display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-size:36px;font-weight:700;margin-bottom:24px;background-size:cover;background-position:center}
+.bedankt .breadcrumb{margin-bottom:12px}
+.bedankt h2{font-family:var(--font-h);font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.03em;margin-bottom:14px}
+.bedankt-lead{font-size:17px;line-height:1.7;color:var(--gray-600)}
+.bedankt-meer{margin-top:32px;padding:24px;border:1.5px solid #00A652;border-radius:12px}
+.bedankt-meer h3,.bedankt-wa h3{font-family:var(--font-h);font-size:18px;margin-bottom:6px}
+.bedankt-meer p,.bedankt-wa p{font-size:15px;line-height:1.6;color:var(--gray-600);margin-bottom:16px}
+.bedankt-wa{margin-top:20px;padding:24px;background:var(--gray-50,#fafafa);border-radius:12px}
+.bedankt-wa-knop{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:14px 20px;border-radius:8px;min-height:48px}
+.bedankt-stappen{list-style:none;counter-reset:st;margin:32px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.bedankt-stappen li{counter-increment:st;display:grid;grid-template-columns:32px 1fr;column-gap:14px;font-size:15px}
+.bedankt-stappen li::before{content:counter(st);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:#00A652;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.bedankt-stappen span{color:var(--gray-600)}
+.bedankt-terug{margin-top:28px;font-size:14px;color:var(--gray-600)}
+.bedankt-terug a{color:inherit}
+@media (max-width:640px){.bedankt-meer .btn,.bedankt-wa-knop{width:100%;justify-content:center}}
+
