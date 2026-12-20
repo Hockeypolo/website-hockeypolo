@@ -4,147 +4,147 @@
     {
       "source": "/index.html",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/home",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/overons",
       "destination": "/over-ons",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/impressies",
       "destination": "/projecten",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/startproject",
       "destination": "/aanvraag",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/start-project",
       "destination": "/aanvraag",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/start-project.html",
       "destination": "/aanvraag",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/bedankt",
       "destination": "/aanvraag/bedankt",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/bedankt-deel-je-idee",
       "destination": "/aanvraag/bedankt",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/bedankt-deel-je-idee.html",
       "destination": "/aanvraag/bedankt",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/privacy",
       "destination": "/privacyverklaring",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/hoe_kies_je_de_perfecte_clubmerch",
       "destination": "/blog/perfecte-clubmerch-kiezen",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/bedrukken_of_borduren",
       "destination": "/blog/bedrukken-of-borduren",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/bedrukken_of_borduren_wat_past_bij_jouw_team",
       "destination": "/blog/bedrukken-of-borduren",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/project_phia_rotterdam_2025",
       "destination": "/blog/project-phia-rotterdam-2025",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/kijkje_achter_de_schermen_project_phia_rotterdam_2025",
       "destination": "/blog/project-phia-rotterdam-2025",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/duurzame_teamkleding_trends_2025",
       "destination": "/blog/duurzame-teamkleding-trends",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/duurzame_teamkleding_de_trends_voor_2025",
       "destination": "/blog/duurzame-teamkleding-trends",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/werkkleding-als-marketingtool",
       "destination": "/blog/werkkleding-als-marketingtool",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/lustrum-merchandise-laten-maken",
       "destination": "/blog/lustrum-merchandise-laten-maken",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/portfolio-collections/:path*",
       "destination": "/projecten",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/_frog",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/promotieartikelen-en-merchandise",
       "destination": "/producten",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/diensten",
       "destination": "/producten",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/kleding",
       "destination": "/producten",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/offerte-aanvragen",
       "destination": "/aanvraag",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/deel-je-idee",
       "destination": "/aanvraag",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/producten/bucket-hats-washed",
       "destination": "/producten/bucket-hats",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/producten/sport-tanktops",
       "destination": "/producten/sportshirts",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "rewrites": [
