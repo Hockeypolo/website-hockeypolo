@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Hockeypolo — Outreach</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -18,7 +19,7 @@
     .screen.active { display: flex; }
 
     /* ─ SETUP + USER SELECT ─ */
-    #setup, #userselect {
+    #toegang, #setup, #userselect {
       min-height: 100vh; background: #000;
       align-items: center; justify-content: center; padding: 40px 20px; overflow-y: auto;
     }
@@ -191,6 +192,19 @@
   </style>
 </head>
 <body>
+
+<!-- TOEGANG -->
+<div id="toegang" class="screen">
+  <form class="setup-box" onsubmit="openTool(event)">
+    <div class="brand">HOCKEYPOLO</div>
+    <h1 class="setup-h">Outreach Tool</h1>
+    <p class="setup-sub" style="color:#aaa;margin-bottom:28px;">Alleen voor intern gebruik.</p>
+    <label class="lbl" for="code-inp">TOEGANGSCODE</label>
+    <input type="password" id="code-inp" class="dark-inp" autocomplete="current-password" required style="margin-bottom:12px;" />
+    <p id="code-err" role="alert" style="color:#ff8a80;font-size:13px;min-height:20px;margin-bottom:12px;"></p>
+    <button class="btn btn-g" id="code-btn" type="submit">Openen →</button>
+  </form>
+</div>
 
 <!-- SETUP SCREEN -->
 <div id="setup" class="screen">
@@ -393,8 +407,50 @@ function show(id) {
 function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
 function load(key) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch { return null; } }
 
+// ── TOEGANG ──
+// De code blijft alleen in dit tabblad bewaard en gaat met elk verzoek mee.
+let toegangscode = '';
+try { toegangscode = sessionStorage.getItem('hp-code') || ''; } catch {}
+
+async function api(url, opties = {}) {
+  const res = await fetch(url, { ...opties, headers: { ...opties.headers, 'x-toegangscode': encodeURIComponent(toegangscode) } });
+  if (res.status === 401) {
+    toegangscode = '';
+    try { sessionStorage.removeItem('hp-code'); } catch {}
+    show('toegang');
+  }
+  return res;
+}
+
+async function openTool(e) {
+  e.preventDefault();
+  const btn = document.getElementById('code-btn');
+  const fout = document.getElementById('code-err');
+  fout.textContent = '';
+  btn.disabled = true;
+  toegangscode = document.getElementById('code-inp').value.trim();
+  try {
+    const res = await api('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'controle' })
+    });
+    if (res.ok) {
+      try { sessionStorage.setItem('hp-code', toegangscode); } catch {}
+      document.getElementById('code-inp').value = '';
+      start();
+    } else {
+      fout.textContent = (await res.json()).error || 'Openen mislukt';
+    }
+  } catch {
+    fout.textContent = 'Geen verbinding, probeer het opnieuw';
+  }
+  btn.disabled = false;
+}
+
 // ── INIT ──
-(function init() {
+function start() {
+  if (!toegangscode) { show('toegang'); return; }
   const cfg = load('hp-cfg');
   if (cfg?.names) {
     buildUserBtns(cfg.names);
@@ -402,7 +458,8 @@ function load(key) { try { const v = localStorage.getItem(key); return v ? JSON.
   } else {
     show('setup');
   }
-})();
+}
+start();
 
 // ── SETUP ──
 function copyCode() {
@@ -440,7 +497,7 @@ async function loadProspects() {
   btn.disabled = true; btn.textContent = '…';
   document.getElementById('err-box').style.display = 'none';
   try {
-    const res = await fetch('/api/generate', { redirect: 'follow' });
+    const res = await api('/api/generate', { redirect: 'follow' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     prospects = Array.isArray(data) ? data : [];
@@ -508,7 +565,7 @@ function clearFilters() {
 }
 
 function esc(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
 // ── MODAL ──
@@ -551,7 +608,7 @@ async function saveProspect() {
 
   const params = new URLSearchParams({ action: 'update', rowIndex: String(currentProspect.rowIndex) });
   Object.entries(updates).forEach(([k,v]) => params.append(k, encodeURIComponent(v)));
-  try { await fetch('/api/generate?' + params, { redirect: 'follow' }); } catch {}
+  try { await api('/api/generate?' + params, { redirect: 'follow' }); } catch {}
 }
 
 // ── AI GENERATE ──
@@ -576,12 +633,10 @@ async function generate(type) {
   const scriptPrompt = `Schrijf een belscript voor:\n- Bedrijf: ${p.Bedrijfsnaam}\n- Contactpersoon: ${p.Contactpersoon}\n- Segment: ${p.Segment}\n- Stad: ${p.Regio}\n- Toon: ${tone}\n- Context: ${ctx}\n\nGeef ALLEEN dit JSON terug, geen markdown:\n{"opening":"...","kernboodschap":"...","bezwaren":[{"bezwaar":"...","antwoord":"..."},{"bezwaar":"...","antwoord":"..."}],"afsluiting":"..."}`;
 
   try {
-    const res = await fetch('/api/generate', {
+    const res = await api('/api/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 1500,
         system,
         messages: [{ role: 'user', content: type === 'mail' ? mailPrompt : scriptPrompt }]
       })
@@ -667,7 +722,7 @@ async function runSearch() {
   err.style.display = 'none';
 
   try {
-    const res = await fetch('/api/generate', {
+    const res = await api('/api/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ type: 'search', query })
@@ -686,7 +741,7 @@ async function runSearch() {
           <button class="add-btn" id="add-btn-${i}" onclick="addToSheet(${i})">+ Toevoegen</button>
         </div>
         <div class="res-card-info">
-          <div class="res-field"><strong>Website:</strong> ${p.website ? `<a href="${esc(p.website)}" target="_blank" style="color:var(--g)">${esc(p.website)}</a>` : '—'}</div>
+          <div class="res-field"><strong>Website:</strong> ${/^https?:\/\//i.test(p.website || '') ? `<a href="${esc(p.website)}" target="_blank" style="color:var(--g)">${esc(p.website)}</a>` : esc(p.website || '—')}</div>
           <div class="res-field"><strong>Contact:</strong> ${esc(p.contactpersoon || '—')}</div>
           <div class="res-field"><strong>E-mail:</strong> ${esc(p.email || '—')}</div>
           <div class="res-field"><strong>Telefoon:</strong> ${esc(p.telefoon || '—')}</div>
@@ -731,7 +786,7 @@ async function addToSheet(idx) {
   });
 
   try {
-    await fetch('/api/generate?' + params, { redirect: 'follow' });
+    await api('/api/generate?' + params, { redirect: 'follow' });
     btn.textContent = '✓ Toegevoegd';
     card.classList.add('added');
     // Refresh prospects list in background
